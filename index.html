@@ -6,6 +6,8 @@
     <meta name="theme-color" content="#0a0a0a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Nihongo">
+    <link rel="apple-touch-icon" href="icon-180.png">
     <title>Quiz Japonais</title>
     <style>
         * {
@@ -460,6 +462,219 @@
             color: var(--error);
             border: 2px solid var(--error);
         }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            justify-content: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .chip {
+            background: var(--bg);
+            color: var(--text-muted);
+            border: 1px solid var(--bg-hover);
+            padding: 0.4rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .chip.active {
+            border-color: var(--accent);
+            color: var(--text);
+        }
+
+        .speak-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            text-align: center;
+            margin: 0.25rem 0;
+        }
+
+        .speak-prompt {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 0.75rem 0;
+            min-height: 2.5rem;
+        }
+
+        .timer {
+            height: 4px;
+            background: var(--bg);
+            border-radius: 2px;
+            overflow: hidden;
+            margin: 0.5rem 0 1rem;
+        }
+
+        .timer-fill {
+            height: 100%;
+            background: var(--warning);
+            width: 100%;
+        }
+
+        .mic-row {
+            display: flex;
+            justify-content: center;
+            margin: 0.5rem 0;
+        }
+
+        .mic-btn {
+            width: 4.5rem;
+            height: 4.5rem;
+            border-radius: 50%;
+            border: none;
+            background: var(--bg-hover);
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .mic-btn.listening {
+            background: var(--error);
+            animation: pulse 1s infinite;
+        }
+
+        .mic-btn svg {
+            width: 1.8rem;
+            height: 1.8rem;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .transcript {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            min-height: 1.4em;
+            margin-bottom: 0.5rem;
+        }
+
+        .answer-ja {
+            font-size: 1.9rem;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        .answer-sub {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .feedback-line {
+            text-align: center;
+            font-size: 1rem;
+            margin: 0.5rem 0;
+        }
+
+        .feedback-line small {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .grade-row {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .grade-row .btn {
+            flex: 1;
+            margin-bottom: 0;
+            font-size: 0.85rem;
+            padding: 0.9rem 0.25rem;
+        }
+
+        .btn-fail {
+            background: transparent;
+            border: 2px solid var(--error);
+            color: var(--error);
+        }
+
+        .btn-meh {
+            background: transparent;
+            border: 2px solid var(--warning);
+            color: var(--warning);
+        }
+
+        .btn-ok {
+            background: var(--success);
+            color: white;
+        }
+
+        .audio-row {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin: 0.75rem 0;
+        }
+
+        .audio-row .btn {
+            width: auto;
+            padding: 0.6rem 0.9rem;
+            margin: 0;
+            background: var(--bg-hover);
+            color: var(--text);
+            font-size: 0.85rem;
+        }
+
+        .partner-line {
+            background: var(--bg);
+            border-radius: 0.75rem;
+            padding: 0.9rem 1rem;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+        }
+
+        .partner-line .who {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .partner-line .ja {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0.25rem 0;
+            transition: filter 0.2s;
+        }
+
+        .partner-line .fr {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .partner-line.hidden-ja .ja,
+        .partner-line.hidden-ja .fr {
+            filter: blur(6px);
+        }
+
+        .session-summary {
+            text-align: center;
+            padding: 1rem 0;
+        }
+
+        .session-summary .big {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
     </style>
 </head>
 <body>
@@ -474,9 +689,10 @@
         <div class="mode-toggle">
             <button class="mode-btn active" onclick="setMode('quiz')">Quiz</button>
             <button class="mode-btn" onclick="setMode('flashcard')">Flashcards</button>
+            <button class="mode-btn" onclick="setMode('speak')">Parler</button>
         </div>
 
-        <div class="tabs">
+        <div class="tabs" id="tabs">
             <button class="tab active" onclick="setCategory('hiragana')">Hiragana</button>
             <button class="tab" onclick="setCategory('katakana')">Katakana</button>
             <button class="tab" onclick="setCategory('kanji')">Kanji</button>
@@ -488,7 +704,18 @@
             <button class="tab" onclick="setCategory('all')">Tout</button>
         </div>
 
-        <div class="quiz-box">
+        <div class="quiz-box" id="speak-box" style="display:none;">
+            <div class="chips" id="speak-submodes">
+                <button class="chip active" data-sub="reflex" onclick="setSpeakSub('reflex')">Réflexe</button>
+                <button class="chip" data-sub="build" onclick="setSpeakSub('build')">Construction</button>
+                <button class="chip" data-sub="dialog" onclick="setSpeakSub('dialog')">Dialogue</button>
+                <button class="chip" data-sub="numbers" onclick="setSpeakSub('numbers')">Chiffres</button>
+            </div>
+            <div class="chips" id="speak-filters"></div>
+            <div id="speak-stage"></div>
+        </div>
+
+        <div class="quiz-box" id="quiz-box">
             <div class="question-row">
                 <div id="question">あ</div>
                 <button class="tts-btn" id="btn-tts" onclick="speakCurrent()" aria-label="Ecouter">
@@ -1253,6 +1480,7 @@
         let currentPool = [];
         let answered = false;
         let jaVoice = null;
+        let frVoice = null;
 
         function loadSRS() {
             try { return JSON.parse(localStorage.getItem(SRS_KEY)) || {}; }
@@ -1306,6 +1534,9 @@
                 jaVoice = voices.find(v => v.lang === 'ja-JP')
                     || voices.find(v => v.lang && v.lang.startsWith('ja'))
                     || null;
+                frVoice = voices.find(v => v.lang === 'fr-FR')
+                    || voices.find(v => v.lang && v.lang.startsWith('fr'))
+                    || null;
             };
             setVoice();
             if (typeof speechSynthesis.onvoiceschanged !== 'undefined') {
@@ -1313,16 +1544,26 @@
             }
         }
 
-        function speak(text) {
-            if (!('speechSynthesis' in window) || !text) return;
+        function speak(text, opts = {}) {
+            const onend = opts.onend || null;
+            if (!('speechSynthesis' in window) || !text) { if (onend) onend(); return; }
             try {
                 speechSynthesis.cancel();
                 const u = new SpeechSynthesisUtterance(text);
-                u.lang = 'ja-JP';
-                if (jaVoice) u.voice = jaVoice;
-                u.rate = 0.85;
+                u.lang = opts.lang || 'ja-JP';
+                if (u.lang === 'ja-JP' && jaVoice) u.voice = jaVoice;
+                if (u.lang === 'fr-FR' && frVoice) u.voice = frVoice;
+                u.rate = opts.rate || 0.85;
+                if (onend) {
+                    let done = false;
+                    let fallback = null;
+                    const fin = () => { if (done) return; done = true; clearTimeout(fallback); onend(); };
+                    u.onend = fin;
+                    u.onerror = fin;
+                    fallback = setTimeout(fin, 8000);
+                }
                 speechSynthesis.speak(u);
-            } catch {}
+            } catch { if (onend) onend(); }
         }
 
         function speakCurrent() {
@@ -1340,6 +1581,17 @@
             currentMode = mode;
             document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
             event.target.classList.add('active');
+
+            const speakOn = mode === 'speak';
+            document.getElementById('speak-box').style.display = speakOn ? 'flex' : 'none';
+            document.getElementById('quiz-box').style.display = speakOn ? 'none' : 'flex';
+            document.getElementById('tabs').style.display = speakOn ? 'none' : 'flex';
+            if (speakOn) {
+                renderSpeakFilters();
+                startSpeak();
+                return;
+            }
+            stopTimer();
 
             if (mode === 'flashcard') {
                 document.getElementById('input-area').style.display = 'none';
@@ -1517,6 +1769,13 @@
             html += '<div class="stat-card"><div class="stat-value accent">' + acc + '%</div><div class="stat-label">Precision</div></div>';
             html += '</div>';
 
+            const spkKeys = Object.keys(srs).filter(k => k.startsWith(SPEAK_PREFIX));
+            const spkMastered = spkKeys.filter(k => (srs[k].score || 0) >= 5).length;
+            html += '<div class="stats-section-title">Parler</div><div class="stats-grid">';
+            html += '<div class="stat-card"><div class="stat-value">' + spkKeys.length + '</div><div class="stat-label">Phrases travaillées</div></div>';
+            html += '<div class="stat-card"><div class="stat-value accent">' + spkMastered + '</div><div class="stat-label">Sorties sans hésiter</div></div>';
+            html += '</div>';
+
             if (weak.length > 0) {
                 html += '<div class="stats-section-title">Tes points faibles</div>';
                 weak.forEach(({ card, state }) => {
@@ -1550,6 +1809,647 @@
             closeStats();
             resetQuiz();
         }
+
+        // ---------- Mode Parler ----------
+        const SPEAK_PREFIX = 'spk:';
+        const speakTags = { all: 'Tout', rencontre: 'Rencontre', restaurant: 'Restaurant', magasin: 'Magasin', transport: 'Transport', hotel: 'Hôtel', reactions: 'Réactions' };
+
+        const speakBank = [
+            { tag: 'rencontre', fr: 'Bonjour.', ja: 'こんにちは', kana: 'こんにちは', ro: 'konnichiwa' },
+            { tag: 'rencontre', fr: 'Enchanté, je m\'appelle Max.', ja: 'はじめまして、マックスです', kana: 'はじめまして、まっくすです', ro: 'hajimemashite, makkusu desu' },
+            { tag: 'rencontre', fr: 'Je viens de Suisse.', ja: 'スイスから来ました', kana: 'すいすからきました', ro: 'suisu kara kimashita' },
+            { tag: 'rencontre', fr: 'J\'habite à Genève.', ja: 'ジュネーブに住んでいます', kana: 'じゅねーぶにすんでいます', ro: 'juneebu ni sunde imasu' },
+            { tag: 'rencontre', fr: 'J\'apprends le japonais.', ja: '日本語を勉強しています', kana: 'にほんごをべんきょうしています', ro: 'nihongo o benkyou shite imasu' },
+            { tag: 'rencontre', fr: 'Je parle juste un peu japonais.', ja: '日本語は少しだけ話せます', kana: 'にほんごはすこしだけはなせます', ro: 'nihongo wa sukoshi dake hanasemasu' },
+            { tag: 'rencontre', fr: 'Comment vous appelez-vous ?', ja: 'お名前は何ですか', kana: 'おなまえはなんですか', ro: 'onamae wa nan desu ka' },
+            { tag: 'rencontre', fr: 'D\'où venez-vous ?', ja: 'どちらからですか', kana: 'どちらからですか', ro: 'dochira kara desu ka' },
+            { tag: 'rencontre', fr: 'Que faites-vous dans la vie ?', ja: 'お仕事は何ですか', kana: 'おしごとはなんですか', ro: 'oshigoto wa nan desu ka' },
+            { tag: 'rencontre', fr: 'Je travaille dans le web.', ja: 'ウェブの仕事をしています', kana: 'うぇぶのしごとをしています', ro: 'webu no shigoto o shite imasu' },
+            { tag: 'rencontre', fr: 'C\'est la première fois que je viens au Japon.', ja: '日本は初めてです', kana: 'にほんははじめてです', ro: 'nihon wa hajimete desu' },
+            { tag: 'rencontre', fr: 'J\'adore le Japon.', ja: '日本が大好きです', kana: 'にほんがだいすきです', ro: 'nihon ga daisuki desu' },
+            { tag: 'rencontre', fr: 'Je suis là pour une semaine.', ja: '一週間います', kana: 'いっしゅうかんいます', ro: 'isshuukan imasu' },
+            { tag: 'rencontre', fr: 'Ravi de vous avoir rencontré.', ja: 'お会いできて嬉しいです', kana: 'おあいできてうれしいです', ro: 'oai dekite ureshii desu' },
+            { tag: 'rencontre', fr: 'Comment allez-vous ?', ja: 'お元気ですか', kana: 'おげんきですか', ro: 'ogenki desu ka' },
+            { tag: 'rencontre', fr: 'Je vais bien, merci.', ja: '元気です、ありがとう', kana: 'げんきです、ありがとう', ro: 'genki desu, arigatou' },
+            { tag: 'rencontre', fr: 'À bientôt.', ja: 'また会いましょう', kana: 'またあいましょう', ro: 'mata aimashou' },
+            { tag: 'rencontre', fr: 'Vous parlez bien anglais !', ja: '英語が上手ですね', kana: 'えいごがじょうずですね', ro: 'eigo ga jouzu desu ne' },
+            { tag: 'rencontre', fr: 'Oh non, j\'ai encore du chemin. (modestie)', ja: 'いえいえ、まだまだです', kana: 'いえいえ、まだまだです', ro: 'ie ie, madamada desu' },
+            { tag: 'rencontre', fr: 'Quel est votre hobby ?', ja: '趣味は何ですか', kana: 'しゅみはなんですか', ro: 'shumi wa nan desu ka' },
+            { tag: 'rencontre', fr: 'Mon hobby, c\'est le voyage.', ja: '趣味は旅行です', kana: 'しゅみはりょこうです', ro: 'shumi wa ryokou desu' },
+            { tag: 'restaurant', fr: 'Deux personnes.', ja: '二人です', kana: 'ふたりです', ro: 'futari desu', alt: ['2人です'] },
+            { tag: 'restaurant', fr: 'Le menu, s\'il vous plaît.', ja: 'メニューをお願いします', kana: 'めにゅーをおねがいします', ro: 'menyuu o onegaishimasu' },
+            { tag: 'restaurant', fr: 'Qu\'est-ce que vous recommandez ?', ja: 'おすすめは何ですか', kana: 'おすすめはなんですか', ro: 'osusume wa nan desu ka' },
+            { tag: 'restaurant', fr: 'Je prends ça.', ja: 'これにします', kana: 'これにします', ro: 'kore ni shimasu' },
+            { tag: 'restaurant', fr: 'Ceci, s\'il vous plaît.', ja: 'これをください', kana: 'これをください', ro: 'kore o kudasai' },
+            { tag: 'restaurant', fr: 'Une bière, s\'il vous plaît.', ja: 'ビールを一つください', kana: 'びーるをひとつください', ro: 'biiru o hitotsu kudasai' },
+            { tag: 'restaurant', fr: 'De l\'eau, s\'il vous plaît.', ja: 'お水をください', kana: 'おみずをください', ro: 'omizu o kudasai' },
+            { tag: 'restaurant', fr: 'C\'est épicé ?', ja: '辛いですか', kana: 'からいですか', ro: 'karai desu ka' },
+            { tag: 'restaurant', fr: 'Je ne mange pas de viande.', ja: '肉は食べません', kana: 'にくはたべません', ro: 'niku wa tabemasen' },
+            { tag: 'restaurant', fr: 'C\'était délicieux.', ja: 'おいしかったです', kana: 'おいしかったです', ro: 'oishikatta desu' },
+            { tag: 'restaurant', fr: 'L\'addition, s\'il vous plaît.', ja: 'お会計お願いします', kana: 'おかいけいおねがいします', ro: 'okaikei onegaishimasu' },
+            { tag: 'restaurant', fr: 'Je peux payer par carte ?', ja: 'カードで払えますか', kana: 'かーどではらえますか', ro: 'kaado de haraemasu ka' },
+            { tag: 'restaurant', fr: 'Séparément, s\'il vous plaît.', ja: '別々でお願いします', kana: 'べつべつでおねがいします', ro: 'betsubetsu de onegaishimasu' },
+            { tag: 'restaurant', fr: 'Encore un, s\'il vous plaît.', ja: 'もう一つください', kana: 'もうひとつください', ro: 'mou hitotsu kudasai' },
+            { tag: 'restaurant', fr: 'Merci pour le repas.', ja: 'ごちそうさまでした', kana: 'ごちそうさまでした', ro: 'gochisousama deshita' },
+            { tag: 'restaurant', fr: 'Il y a un menu en anglais ?', ja: '英語のメニューはありますか', kana: 'えいごのめにゅーはありますか', ro: 'eigo no menyuu wa arimasu ka' },
+            { tag: 'magasin', fr: 'Combien ça coûte ?', ja: 'いくらですか', kana: 'いくらですか', ro: 'ikura desu ka' },
+            { tag: 'magasin', fr: 'C\'est un peu cher.', ja: 'ちょっと高いです', kana: 'ちょっとたかいです', ro: 'chotto takai desu' },
+            { tag: 'magasin', fr: 'Je regarde seulement.', ja: '見ているだけです', kana: 'みているだけです', ro: 'mite iru dake desu' },
+            { tag: 'magasin', fr: 'Vous avez une taille plus grande ?', ja: 'もっと大きいサイズはありますか', kana: 'もっとおおきいさいずはありますか', ro: 'motto ookii saizu wa arimasu ka' },
+            { tag: 'magasin', fr: 'Pas besoin de sac.', ja: '袋はいりません', kana: 'ふくろはいりません', ro: 'fukuro wa irimasen' },
+            { tag: 'magasin', fr: 'Réchauffez-le, s\'il vous plaît.', ja: '温めてください', kana: 'あたためてください', ro: 'atatamete kudasai' },
+            { tag: 'magasin', fr: 'Est-ce que vous avez ça ?', ja: 'これはありますか', kana: 'これはありますか', ro: 'kore wa arimasu ka' },
+            { tag: 'magasin', fr: 'Je peux l\'essayer ?', ja: '試着してもいいですか', kana: 'しちゃくしてもいいですか', ro: 'shichaku shite mo ii desu ka' },
+            { tag: 'magasin', fr: 'Un reçu, s\'il vous plaît.', ja: 'レシートをください', kana: 'れしーとをください', ro: 'reshiito o kudasai' },
+            { tag: 'magasin', fr: 'Par carte, s\'il vous plaît.', ja: 'カードでお願いします', kana: 'かーどでおねがいします', ro: 'kaado de onegaishimasu' },
+            { tag: 'magasin', fr: 'Je vais réfléchir.', ja: 'ちょっと考えます', kana: 'ちょっとかんがえます', ro: 'chotto kangaemasu' },
+            { tag: 'transport', fr: 'Où est la gare ?', ja: '駅はどこですか', kana: 'えきはどこですか', ro: 'eki wa doko desu ka' },
+            { tag: 'transport', fr: 'Où sont les toilettes ?', ja: 'トイレはどこですか', kana: 'といれはどこですか', ro: 'toire wa doko desu ka' },
+            { tag: 'transport', fr: 'C\'est loin d\'ici ?', ja: 'ここから遠いですか', kana: 'ここからとおいですか', ro: 'koko kara tooi desu ka' },
+            { tag: 'transport', fr: 'Ce train va à Kyoto ?', ja: 'この電車は京都に行きますか', kana: 'このでんしゃはきょうとにいきますか', ro: 'kono densha wa kyouto ni ikimasu ka' },
+            { tag: 'transport', fr: 'Je voudrais aller à Shibuya.', ja: '渋谷に行きたいです', kana: 'しぶやにいきたいです', ro: 'shibuya ni ikitai desu' },
+            { tag: 'transport', fr: 'Où dois-je changer ?', ja: 'どこで乗り換えますか', kana: 'どこでのりかえますか', ro: 'doko de norikaemasu ka' },
+            { tag: 'transport', fr: 'Ça prend combien de temps ?', ja: 'どのくらいかかりますか', kana: 'どのくらいかかりますか', ro: 'dono kurai kakarimasu ka' },
+            { tag: 'transport', fr: 'Le prochain train est à quelle heure ?', ja: '次の電車は何時ですか', kana: 'つぎのでんしゃはなんじですか', ro: 'tsugi no densha wa nanji desu ka' },
+            { tag: 'transport', fr: 'Je me suis perdu.', ja: '道に迷いました', kana: 'みちにまよいました', ro: 'michi ni mayoimashita' },
+            { tag: 'transport', fr: 'Montrez-moi sur la carte, s\'il vous plaît.', ja: '地図で教えてください', kana: 'ちずでおしえてください', ro: 'chizu de oshiete kudasai' },
+            { tag: 'transport', fr: 'Un billet pour Osaka, s\'il vous plaît.', ja: '大阪まで一枚お願いします', kana: 'おおさかまでいちまいおねがいします', ro: 'oosaka made ichimai onegaishimasu' },
+            { tag: 'transport', fr: 'Arrêtez-vous ici, s\'il vous plaît. (taxi)', ja: 'ここで止めてください', kana: 'ここでとめてください', ro: 'koko de tomete kudasai' },
+            { tag: 'transport', fr: 'Excusez-moi, je peux vous demander quelque chose ?', ja: 'すみません、ちょっといいですか', kana: 'すみません、ちょっといいですか', ro: 'sumimasen, chotto ii desu ka' },
+            { tag: 'transport', fr: 'Merci, ça m\'a beaucoup aidé.', ja: 'ありがとうございます、助かりました', kana: 'ありがとうございます、たすかりました', ro: 'arigatou gozaimasu, tasukarimashita' },
+            { tag: 'hotel', fr: 'J\'ai une réservation au nom de Max.', ja: 'マックスで予約しています', kana: 'まっくすでよやくしています', ro: 'makkusu de yoyaku shite imasu' },
+            { tag: 'hotel', fr: 'Le petit-déjeuner est à quelle heure ?', ja: '朝食は何時ですか', kana: 'ちょうしょくはなんじですか', ro: 'choushoku wa nanji desu ka' },
+            { tag: 'hotel', fr: 'Pouvez-vous garder mes bagages ?', ja: '荷物を預かってもらえますか', kana: 'にもつをあずかってもらえますか', ro: 'nimotsu o azukatte moraemasu ka' },
+            { tag: 'hotel', fr: 'Quel est le mot de passe du Wi-Fi ?', ja: 'Wi-Fiのパスワードは何ですか', kana: 'わいふぁいのぱすわーどはなんですか', ro: 'waifai no pasuwaado wa nan desu ka' },
+            { tag: 'hotel', fr: 'La climatisation ne marche pas.', ja: 'エアコンが壊れています', kana: 'えあこんがこわれています', ro: 'eakon ga kowarete imasu' },
+            { tag: 'hotel', fr: 'Je voudrais rester une nuit de plus.', ja: 'もう一泊したいです', kana: 'もういっぱくしたいです', ro: 'mou ippaku shitai desu' },
+            { tag: 'hotel', fr: 'Le check-out est à quelle heure ?', ja: 'チェックアウトは何時ですか', kana: 'ちぇっくあうとはなんじですか', ro: 'chekku auto wa nanji desu ka' },
+            { tag: 'reactions', fr: 'Vraiment ?', ja: '本当ですか', kana: 'ほんとうですか', ro: 'hontou desu ka' },
+            { tag: 'reactions', fr: 'C\'est génial !', ja: 'すごいですね', kana: 'すごいですね', ro: 'sugoi desu ne' },
+            { tag: 'reactions', fr: 'Je comprends.', ja: 'わかりました', kana: 'わかりました', ro: 'wakarimashita' },
+            { tag: 'reactions', fr: 'Je ne comprends pas.', ja: 'わかりません', kana: 'わかりません', ro: 'wakarimasen' },
+            { tag: 'reactions', fr: 'Peut-être.', ja: 'たぶん', kana: 'たぶん', ro: 'tabun' },
+            { tag: 'reactions', fr: 'Il fait chaud aujourd\'hui, hein ?', ja: '今日は暑いですね', kana: 'きょうはあついですね', ro: 'kyou wa atsui desu ne' },
+            { tag: 'reactions', fr: 'Il fait froid, hein ?', ja: '寒いですね', kana: 'さむいですね', ro: 'samui desu ne' },
+            { tag: 'reactions', fr: 'Qu\'est-ce que c\'est ?', ja: 'これは何ですか', kana: 'これはなんですか', ro: 'kore wa nan desu ka' },
+            { tag: 'reactions', fr: 'J\'aime les sushis.', ja: '寿司が好きです', kana: 'すしがすきです', ro: 'sushi ga suki desu' },
+            { tag: 'reactions', fr: 'Je n\'aime pas trop le natto.', ja: '納豆はあまり好きじゃないです', kana: 'なっとうはあまりすきじゃないです', ro: 'nattou wa amari suki ja nai desu' },
+            { tag: 'reactions', fr: 'C\'est amusant.', ja: '楽しいです', kana: 'たのしいです', ro: 'tanoshii desu' },
+            { tag: 'reactions', fr: 'Un instant, s\'il vous plaît.', ja: 'ちょっと待ってください', kana: 'ちょっとまってください', ro: 'chotto matte kudasai' },
+            { tag: 'reactions', fr: 'Allons-y.', ja: '行きましょう', kana: 'いきましょう', ro: 'ikimashou' },
+            { tag: 'reactions', fr: 'Pouvez-vous parler plus lentement ?', ja: 'もっとゆっくり話してください', kana: 'もっとゆっくりはなしてください', ro: 'motto yukkuri hanashite kudasai' },
+            { tag: 'reactions', fr: 'Encore une fois, s\'il vous plaît.', ja: 'もう一度お願いします', kana: 'もういちどおねがいします', ro: 'mou ichido onegaishimasu' },
+            { tag: 'reactions', fr: 'Comment on dit ça en japonais ?', ja: 'これは日本語で何と言いますか', kana: 'これはにほんごでなんといいますか', ro: 'kore wa nihongo de nan to iimasu ka' },
+            { tag: 'reactions', fr: 'Qu\'est-ce que ça veut dire ?', ja: 'どういう意味ですか', kana: 'どういういみですか', ro: 'dou iu imi desu ka' },
+            { tag: 'reactions', fr: 'Pas de problème.', ja: '大丈夫です', kana: 'だいじょうぶです', ro: 'daijoubu desu' },
+            { tag: 'reactions', fr: 'Je suis un peu fatigué.', ja: 'ちょっと疲れました', kana: 'ちょっとつかれました', ro: 'chotto tsukaremashita' },
+            { tag: 'reactions', fr: 'Ça fait longtemps !', ja: 'お久しぶりです', kana: 'おひさしぶりです', ro: 'ohisashiburi desu' },
+            { tag: 'reactions', fr: 'Bon courage !', ja: '頑張ってください', kana: 'がんばってください', ro: 'ganbatte kudasai' }
+        ];
+
+        // slots: [fr, ja, kana, romaji]
+        const speakPatterns = [
+            { name: '〜はどこですか', fr: 'Où est {x} ?', ja: '{x}はどこですか', ro: '{x} wa doko desu ka', slots: [
+                ['la gare', '駅', 'えき', 'eki'], ['les toilettes', 'トイレ', 'といれ', 'toire'], ['l\'hôtel', 'ホテル', 'ほてる', 'hoteru'], ['la sortie', '出口', 'でぐち', 'deguchi'],
+                ['l\'arrêt de bus', 'バス停', 'ばすてい', 'basutei'], ['le konbini', 'コンビニ', 'こんびに', 'konbini'], ['la banque', '銀行', 'ぎんこう', 'ginkou'], ['la pharmacie', '薬局', 'やっきょく', 'yakkyoku']] },
+            { name: '〜をください', fr: '{x}, s\'il vous plaît.', ja: '{x}をください', ro: '{x} o kudasai', slots: [
+                ['De l\'eau', 'お水', 'おみず', 'omizu'], ['Une bière', 'ビール', 'びーる', 'biiru'], ['Un café', 'コーヒー', 'こーひー', 'koohii'], ['Ceci', 'これ', 'これ', 'kore'],
+                ['Le menu', 'メニュー', 'めにゅー', 'menyuu'], ['Un ticket', '切符', 'きっぷ', 'kippu'], ['Un reçu', 'レシート', 'れしーと', 'reshiito'], ['Du thé', 'お茶', 'おちゃ', 'ocha']] },
+            { name: '〜がすきです', fr: 'J\'aime {x}.', ja: '{x}が好きです', kana: '{x}がすきです', ro: '{x} ga suki desu', slots: [
+                ['les sushis', '寿司', 'すし', 'sushi'], ['le Japon', '日本', 'にほん', 'nihon'], ['la musique', '音楽', 'おんがく', 'ongaku'], ['les films', '映画', 'えいが', 'eiga'],
+                ['les chiens', '犬', 'いぬ', 'inu'], ['les chats', '猫', 'ねこ', 'neko'], ['les ramen', 'ラーメン', 'らーめん', 'raamen'], ['voyager', '旅行', 'りょこう', 'ryokou']] },
+            { name: '〜はありますか', fr: 'Est-ce que vous avez {x} ?', ja: '{x}はありますか', ro: '{x} wa arimasu ka', slots: [
+                ['le Wi-Fi', 'Wi-Fi', 'わいふぁい', 'waifai'], ['un menu en anglais', '英語のメニュー', 'えいごのめにゅー', 'eigo no menyuu'], ['une chambre', '部屋', 'へや', 'heya'],
+                ['une taille plus grande', '大きいサイズ', 'おおきいさいず', 'ookii saizu'], ['une carte', '地図', 'ちず', 'chizu'], ['des toilettes', 'トイレ', 'といれ', 'toire']] },
+            { name: '〜にいきたいです', fr: 'Je voudrais aller à {x}.', ja: '{x}に行きたいです', kana: '{x}にいきたいです', ro: '{x} ni ikitai desu', slots: [
+                ['Kyoto', '京都', 'きょうと', 'kyouto'], ['Tokyo', '東京', 'とうきょう', 'toukyou'], ['la gare', '駅', 'えき', 'eki'], ['l\'aéroport', '空港', 'くうこう', 'kuukou'],
+                ['un musée', '博物館', 'はくぶつかん', 'hakubutsukan'], ['la mer', '海', 'うみ', 'umi'], ['un onsen', '温泉', 'おんせん', 'onsen']] },
+            { name: '〜てもいいですか', fr: 'Je peux {x} ?', ja: '{x}もいいですか', ro: '{x} mo ii desu ka', slots: [
+                ['prendre une photo', '写真を撮って', 'しゃしんをとって', 'shashin o totte'], ['m\'asseoir ici', 'ここに座って', 'ここにすわって', 'koko ni suwatte'], ['entrer', '入って', 'はいって', 'haitte'],
+                ['l\'essayer', '試着して', 'しちゃくして', 'shichaku shite'], ['ouvrir la fenêtre', '窓を開けて', 'まどをあけて', 'mado o akete'], ['utiliser ceci', 'これを使って', 'これをつかって', 'kore o tsukatte']] },
+            { name: '〜てください', fr: 'Veuillez {x}.', ja: '{x}ください', ro: '{x} kudasai', slots: [
+                ['attendre', '待って', 'まって', 'matte'], ['répéter', 'もう一度言って', 'もういちどいって', 'mou ichido itte'], ['parler lentement', 'ゆっくり話して', 'ゆっくりはなして', 'yukkuri hanashite'],
+                ['l\'écrire', '書いて', 'かいて', 'kaite'], ['me montrer', '見せて', 'みせて', 'misete'], ['vous arrêter ici', 'ここで止めて', 'ここでとめて', 'koko de tomete']] },
+            { name: '〜はなんですか', fr: 'C\'est quoi, {x} ?', ja: '{x}は何ですか', kana: '{x}はなんですか', ro: '{x} wa nan desu ka', slots: [
+                ['ça', 'これ', 'これ', 'kore'], ['votre nom', 'お名前', 'おなまえ', 'onamae'], ['la recommandation', 'おすすめ', 'おすすめ', 'osusume'],
+                ['votre travail', 'お仕事', 'おしごと', 'oshigoto'], ['votre hobby', '趣味', 'しゅみ', 'shumi'], ['le mot de passe du Wi-Fi', 'Wi-Fiのパスワード', 'わいふぁいのぱすわーど', 'waifai no pasuwaado']] },
+            { name: '〜からきました', fr: 'Je viens {x}.', ja: '{x}から来ました', kana: '{x}からきました', ro: '{x} kara kimashita', slots: [
+                ['de Suisse', 'スイス', 'すいす', 'suisu'], ['de France', 'フランス', 'ふらんす', 'furansu'], ['de Genève', 'ジュネーブ', 'じゅねーぶ', 'juneebu'],
+                ['de Paris', 'パリ', 'ぱり', 'pari'], ['d\'Europe', 'ヨーロッパ', 'よーろっぱ', 'yooroppa'], ['du Canada', 'カナダ', 'かなだ', 'kanada']] },
+            { name: '〜です (adjectif)', fr: 'C\'est {x}.', ja: '{x}です', ro: '{x} desu', slots: [
+                ['cher', '高い', 'たかい', 'takai'], ['pas cher', '安い', 'やすい', 'yasui'], ['délicieux', 'おいしい', 'おいしい', 'oishii'], ['froid', '寒い', 'さむい', 'samui'],
+                ['chaud', '暑い', 'あつい', 'atsui'], ['amusant', '楽しい', 'たのしい', 'tanoshii'], ['difficile', '難しい', 'むずかしい', 'muzukashii'], ['intéressant', '面白い', 'おもしろい', 'omoshiroi']] },
+            { name: '〜がわかりません', fr: 'Je ne comprends pas {x}.', ja: '{x}がわかりません', ro: '{x} ga wakarimasen', slots: [
+                ['le japonais', '日本語', 'にほんご', 'nihongo'], ['ça', 'これ', 'これ', 'kore'], ['le sens', '意味', 'いみ', 'imi'],
+                ['les kanji', '漢字', 'かんじ', 'kanji'], ['le chemin', '道', 'みち', 'michi'], ['le menu', 'メニュー', 'めにゅー', 'menyuu']] },
+            { name: '〜をべんきょうしています', fr: 'J\'étudie {x}.', ja: '{x}を勉強しています', kana: '{x}をべんきょうしています', ro: '{x} o benkyou shite imasu', slots: [
+                ['le japonais', '日本語', 'にほんご', 'nihongo'], ['l\'anglais', '英語', 'えいご', 'eigo'], ['les kanji', '漢字', 'かんじ', 'kanji'],
+                ['la programmation', 'プログラミング', 'ぷろぐらみんぐ', 'puroguramingu'], ['la cuisine japonaise', '日本料理', 'にほんりょうり', 'nihon ryouri']] }
+        ];
+
+        const speakDialogs = [
+            { title: 'Au restaurant', turns: [
+                { p: { who: 'Serveur', ja: 'いらっしゃいませ。何名様ですか。', kana: 'いらっしゃいませ。なんめいさまですか。', fr: 'Bienvenue. Vous êtes combien ?' }, you: { fr: 'Deux personnes.', ja: '二人です', kana: 'ふたりです', ro: 'futari desu', alt: ['2人です'] } },
+                { p: { who: 'Serveur', ja: 'こちらへどうぞ。ご注文はお決まりですか。', kana: 'こちらへどうぞ。ごちゅうもんはおきまりですか。', fr: 'Par ici. Vous avez choisi ?' }, you: { fr: 'Qu\'est-ce que vous recommandez ?', ja: 'おすすめは何ですか', kana: 'おすすめはなんですか', ro: 'osusume wa nan desu ka' } },
+                { p: { who: 'Serveur', ja: 'ラーメンがおすすめです。', kana: 'らーめんがおすすめです。', fr: 'Je recommande les ramen.' }, you: { fr: 'Alors, je prends ça.', ja: 'じゃあ、それをください', kana: 'じゃあ、それをください', ro: 'jaa, sore o kudasai' } },
+                { p: { who: 'Serveur', ja: 'お飲み物はいかがですか。', kana: 'おのみものはいかがですか。', fr: 'Et comme boisson ?' }, you: { fr: 'Une bière, s\'il vous plaît.', ja: 'ビールを一つください', kana: 'びーるをひとつください', ro: 'biiru o hitotsu kudasai' } },
+                { p: { who: 'Serveur', ja: 'お待たせしました。', kana: 'おまたせしました。', fr: 'Voilà, merci d\'avoir patienté.' }, you: { fr: 'Merci. Bon appétit (à soi-même).', ja: 'ありがとうございます。いただきます', kana: 'ありがとうございます。いただきます', ro: 'arigatou gozaimasu. itadakimasu' } },
+                { p: null, you: { fr: 'C\'était délicieux. L\'addition, s\'il vous plaît.', ja: 'おいしかったです。お会計お願いします', kana: 'おいしかったです。おかいけいおねがいします', ro: 'oishikatta desu. okaikei onegaishimasu' } },
+                { p: { who: 'Serveur', ja: 'お会計は千五百円です。', kana: 'おかいけいはせんごひゃくえんです。', fr: 'Ça fait 1 500 yens.' }, you: { fr: 'Je peux payer par carte ?', ja: 'カードで払えますか', kana: 'かーどではらえますか', ro: 'kaado de haraemasu ka' } }
+            ] },
+            { title: 'Au konbini', turns: [
+                { p: { who: 'Caissier', ja: 'いらっしゃいませ。', fr: 'Bienvenue.' }, you: { fr: 'Réchauffez ça, s\'il vous plaît.', ja: 'これを温めてください', kana: 'これをあたためてください', ro: 'kore o atatamete kudasai' } },
+                { p: { who: 'Caissier', ja: 'はい。袋はご利用ですか。', kana: 'はい。ふくろはごりようですか。', fr: 'Oui. Vous voulez un sac ?' }, you: { fr: 'Non, pas besoin.', ja: 'いいえ、いりません', kana: 'いいえ、いりません', ro: 'iie, irimasen' } },
+                { p: { who: 'Caissier', ja: 'お支払いはどうされますか。', kana: 'おしはらいはどうされますか。', fr: 'Vous payez comment ?' }, you: { fr: 'Par carte, s\'il vous plaît.', ja: 'カードでお願いします', kana: 'かーどでおねがいします', ro: 'kaado de onegaishimasu' } },
+                { p: { who: 'Caissier', ja: 'ありがとうございました。', fr: 'Merci beaucoup.' }, you: { fr: 'Merci.', ja: 'ありがとうございます', kana: 'ありがとうございます', ro: 'arigatou gozaimasu' } }
+            ] },
+            { title: 'À la gare', turns: [
+                { p: null, you: { fr: 'Excusez-moi, je peux vous demander quelque chose ?', ja: 'すみません、ちょっといいですか', kana: 'すみません、ちょっといいですか', ro: 'sumimasen, chotto ii desu ka' } },
+                { p: { who: 'Employé', ja: 'はい、どうぞ。', fr: 'Oui, je vous écoute.' }, you: { fr: 'Je voudrais aller à Kyoto. C\'est quel train ?', ja: '京都に行きたいです。どの電車ですか', kana: 'きょうとにいきたいです。どのでんしゃですか', ro: 'kyouto ni ikitai desu. dono densha desu ka' } },
+                { p: { who: 'Employé', ja: '三番線です。', kana: 'さんばんせんです。', fr: 'Voie 3.' }, you: { fr: 'Le prochain train est à quelle heure ?', ja: '次の電車は何時ですか', kana: 'つぎのでんしゃはなんじですか', ro: 'tsugi no densha wa nanji desu ka' } },
+                { p: { who: 'Employé', ja: '十時です。', kana: 'じゅうじです。', fr: 'À 10 h.' }, you: { fr: 'Ça prend combien de temps ?', ja: 'どのくらいかかりますか', kana: 'どのくらいかかりますか', ro: 'dono kurai kakarimasu ka' } },
+                { p: { who: 'Employé', ja: '二時間ぐらいです。', kana: 'にじかんぐらいです。', fr: 'Environ deux heures.' }, you: { fr: 'Compris. Merci beaucoup.', ja: 'わかりました。ありがとうございます', kana: 'わかりました。ありがとうございます', ro: 'wakarimashita. arigatou gozaimasu' } }
+            ] },
+            { title: 'Une rencontre', turns: [
+                { p: { who: 'Japonais', ja: 'こんにちは。お名前は？', kana: 'こんにちは。おなまえは？', fr: 'Bonjour. Votre nom ?' }, you: { fr: 'Je m\'appelle Max. Enchanté.', ja: 'マックスです。はじめまして', kana: 'まっくすです。はじめまして', ro: 'makkusu desu. hajimemashite' } },
+                { p: { who: 'Japonais', ja: 'どちらからですか。', fr: 'D\'où venez-vous ?' }, you: { fr: 'Je viens de Suisse.', ja: 'スイスから来ました', kana: 'すいすからきました', ro: 'suisu kara kimashita' } },
+                { p: { who: 'Japonais', ja: '日本語が上手ですね。', kana: 'にほんごがじょうずですね。', fr: 'Vous parlez bien japonais !' }, you: { fr: 'Oh non, j\'ai encore du chemin.', ja: 'いえいえ、まだまだです', kana: 'いえいえ、まだまだです', ro: 'ie ie, madamada desu' } },
+                { p: { who: 'Japonais', ja: '日本は初めてですか。', kana: 'にほんははじめてですか。', fr: 'C\'est votre première fois au Japon ?' }, you: { fr: 'Oui, c\'est la première fois.', ja: 'はい、初めてです', kana: 'はい、はじめてです', ro: 'hai, hajimete desu' } },
+                { p: { who: 'Japonais', ja: '日本はどうですか。', kana: 'にほんはどうですか。', fr: 'Vous trouvez le Japon comment ?' }, you: { fr: 'C\'est très amusant. Les gens sont gentils.', ja: 'とても楽しいです。人が親切です', kana: 'とてもたのしいです。ひとがしんせつです', ro: 'totemo tanoshii desu. hito ga shinsetsu desu' } },
+                { p: { who: 'Japonais', ja: 'お仕事は何ですか。', kana: 'おしごとはなんですか。', fr: 'Vous faites quoi dans la vie ?' }, you: { fr: 'Je travaille dans le web.', ja: 'ウェブの仕事をしています', kana: 'うぇぶのしごとをしています', ro: 'webu no shigoto o shite imasu' } },
+                { p: { who: 'Japonais', ja: 'そうですか。またお話ししましょう。', kana: 'そうですか。またおはなししましょう。', fr: 'Ah bon. Reparlons bientôt.' }, you: { fr: 'Oui, avec plaisir. À bientôt.', ja: 'はい、ぜひ。また会いましょう', kana: 'はい、ぜひ。またあいましょう', ro: 'hai, zehi. mata aimashou' } }
+            ] },
+            { title: 'À l\'hôtel', turns: [
+                { p: { who: 'Réceptionniste', ja: 'いらっしゃいませ。', fr: 'Bienvenue.' }, you: { fr: 'J\'ai une réservation au nom de Max.', ja: 'マックスで予約しています', kana: 'まっくすでよやくしています', ro: 'makkusu de yoyaku shite imasu' } },
+                { p: { who: 'Réceptionniste', ja: 'パスポートをお願いします。', kana: 'ぱすぽーとをおねがいします。', fr: 'Votre passeport, s\'il vous plaît.' }, you: { fr: 'Oui, tenez.', ja: 'はい、どうぞ', kana: 'はい、どうぞ', ro: 'hai, douzo' } },
+                { p: { who: 'Réceptionniste', ja: '朝食は七時からです。', kana: 'ちょうしょくはしちじからです。', fr: 'Le petit-déjeuner est à partir de 7 h.' }, you: { fr: 'Quel est le mot de passe du Wi-Fi ?', ja: 'Wi-Fiのパスワードは何ですか', kana: 'わいふぁいのぱすわーどはなんですか', ro: 'waifai no pasuwaado wa nan desu ka' } },
+                { p: { who: 'Réceptionniste', ja: 'こちらです。', fr: 'Le voici.' }, you: { fr: 'Pouvez-vous garder mes bagages ?', ja: '荷物を預かってもらえますか', kana: 'にもつをあずかってもらえますか', ro: 'nimotsu o azukatte moraemasu ka' } },
+                { p: { who: 'Réceptionniste', ja: 'はい、もちろんです。', fr: 'Oui, bien sûr.' }, you: { fr: 'Merci beaucoup.', ja: 'ありがとうございます', kana: 'ありがとうございます', ro: 'arigatou gozaimasu' } }
+            ] },
+            { title: 'Perdu dans la rue', turns: [
+                { p: null, you: { fr: 'Excusez-moi, je peux vous demander quelque chose ?', ja: 'すみません、ちょっといいですか', kana: 'すみません、ちょっといいですか', ro: 'sumimasen, chotto ii desu ka' } },
+                { p: { who: 'Passant', ja: 'はい。', fr: 'Oui.' }, you: { fr: 'Où est la gare ?', ja: '駅はどこですか', kana: 'えきはどこですか', ro: 'eki wa doko desu ka' } },
+                { p: { who: 'Passant', ja: 'まっすぐ行って、右です。', kana: 'まっすぐいって、みぎです。', fr: 'Tout droit, puis à droite.' }, you: { fr: 'C\'est loin d\'ici ?', ja: 'ここから遠いですか', kana: 'ここからとおいですか', ro: 'koko kara tooi desu ka' } },
+                { p: { who: 'Passant', ja: 'いいえ、五分ぐらいです。', kana: 'いいえ、ごふんぐらいです。', fr: 'Non, environ 5 minutes.' }, you: { fr: 'Merci, ça m\'a beaucoup aidé.', ja: 'ありがとうございます、助かりました', kana: 'ありがとうございます、たすかりました', ro: 'arigatou gozaimasu, tasukarimashita' } }
+            ] }
+        ];
+
+        const digitsKana = ['', 'いち', 'に', 'さん', 'よん', 'ご', 'ろく', 'なな', 'はち', 'きゅう'];
+        const hourKana = ['', 'いち', 'に', 'さん', 'よ', 'ご', 'ろく', 'しち', 'はち', 'く', 'じゅう', 'じゅういち', 'じゅうに'];
+        const minKana = { 0: '', 15: 'じゅうごふん', 30: 'はん', 45: 'よんじゅうごふん' };
+        const peopleJa = ['', '一人', '二人', '三人', '四人', '五人'];
+        const peopleKana = ['', 'ひとり', 'ふたり', 'さんにん', 'よにん', 'ごにん'];
+        const itemsJa = ['', '一つ', '二つ', '三つ', '四つ', '五つ'];
+        const itemsKana = ['', 'ひとつ', 'ふたつ', 'みっつ', 'よっつ', 'いつつ'];
+
+        // Lecture japonaise d'un nombre entier (1 à 99 999), avec les irrégularités (さんびゃく, ろっぴゃく, はっぴゃく, さんぜん, はっせん)
+        function numKana(n) {
+            let s = '';
+            const man = Math.floor(n / 10000), sen = Math.floor(n % 10000 / 1000), hyaku = Math.floor(n % 1000 / 100), juu = Math.floor(n % 100 / 10), ichi = n % 10;
+            if (man) s += digitsKana[man] + 'まん';
+            if (sen) s += ({ 1: '', 3: 'さん', 8: 'はっ' }[sen] ?? digitsKana[sen]) + (sen === 3 ? 'ぜん' : 'せん');
+            if (hyaku) s += ({ 1: '', 3: 'さん', 6: 'ろっ', 8: 'はっ' }[hyaku] ?? digitsKana[hyaku]) + ({ 3: 'びゃく', 6: 'ぴゃく', 8: 'ぴゃく' }[hyaku] ?? 'ひゃく');
+            if (juu) s += (juu === 1 ? '' : digitsKana[juu]) + 'じゅう';
+            if (ichi) s += digitsKana[ichi];
+            return s;
+        }
+
+        const KANA_RO = {
+            あ: 'a', い: 'i', う: 'u', え: 'e', お: 'o', か: 'ka', き: 'ki', く: 'ku', け: 'ke', こ: 'ko', さ: 'sa', し: 'shi', す: 'su', せ: 'se', そ: 'so',
+            た: 'ta', ち: 'chi', つ: 'tsu', て: 'te', と: 'to', な: 'na', に: 'ni', ぬ: 'nu', ね: 'ne', の: 'no', は: 'ha', ひ: 'hi', ふ: 'fu', へ: 'he', ほ: 'ho',
+            ま: 'ma', み: 'mi', む: 'mu', め: 'me', も: 'mo', や: 'ya', ゆ: 'yu', よ: 'yo', ら: 'ra', り: 'ri', る: 'ru', れ: 're', ろ: 'ro', わ: 'wa', を: 'o', ん: 'n',
+            が: 'ga', ぎ: 'gi', ぐ: 'gu', げ: 'ge', ご: 'go', ざ: 'za', じ: 'ji', ず: 'zu', ぜ: 'ze', ぞ: 'zo', だ: 'da', ぢ: 'ji', づ: 'zu', で: 'de', ど: 'do',
+            ば: 'ba', び: 'bi', ぶ: 'bu', べ: 'be', ぼ: 'bo', ぱ: 'pa', ぴ: 'pi', ぷ: 'pu', ぺ: 'pe', ぽ: 'po'
+        };
+        const KANA_SMALL = { ゃ: 'ya', ゅ: 'yu', ょ: 'yo' };
+
+        function kanaToRomaji(s) {
+            const ch = [...s];
+            let out = '';
+            for (let i = 0; i < ch.length; i++) {
+                const c = ch[i];
+                if (c === 'っ') { const n = KANA_RO[ch[i + 1]]; out += n ? n[0] : ''; continue; }
+                if (c === 'ー') { const last = out.slice(-1); out += /[aeiou]/.test(last) ? last : ''; continue; }
+                const sm = KANA_SMALL[ch[i + 1]];
+                if (sm && KANA_RO[c]) {
+                    const base = KANA_RO[c].slice(0, -1);
+                    out += ['sh', 'ch', 'j'].includes(base) ? base + sm.slice(1) : base + sm;
+                    i++;
+                    continue;
+                }
+                out += KANA_RO[c] || c;
+            }
+            return out;
+        }
+
+        function fmtFr(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+        function fmtEn(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+        function genNumberCard() {
+            const kind = ['price', 'price', 'time', 'people', 'items'][Math.floor(Math.random() * 5)];
+            if (kind === 'price') {
+                const r = Math.random();
+                let n;
+                if (r < 0.4) n = (Math.floor(Math.random() * 90) + 10) * 10;
+                else if (r < 0.8) n = (Math.floor(Math.random() * 90) + 10) * 100;
+                else n = (Math.floor(Math.random() * 25) + 10) * 1000;
+                const kana = numKana(n) + 'えん';
+                return { fr: fmtFr(n) + ' yens', ja: fmtEn(n) + '円', kana, ro: kanaToRomaji(kana), alt: [n + '円'], label: 'Prix' };
+            }
+            if (kind === 'time') {
+                const h = Math.floor(Math.random() * 12) + 1;
+                const m = [0, 15, 30, 45][Math.floor(Math.random() * 4)];
+                const jaMin = m === 30 ? '半' : m ? m + '分' : '';
+                const kana = hourKana[h] + 'じ' + minKana[m] + 'です';
+                return { fr: 'Il est ' + h + ' h' + (m ? ' ' + m : '') + '.', ja: h + '時' + jaMin + 'です', kana, ro: kanaToRomaji(kana), alt: [h + '時' + (m ? m + '分' : '') + 'です', h + '時' + jaMin], label: 'Heure' };
+            }
+            if (kind === 'people') {
+                const n = Math.floor(Math.random() * 5) + 1;
+                const kana = peopleKana[n] + 'です';
+                return { fr: n + (n > 1 ? ' personnes.' : ' personne.'), ja: peopleJa[n] + 'です', kana, ro: kanaToRomaji(kana), alt: [n + '人です'], label: 'Nombre de personnes' };
+            }
+            const n = Math.floor(Math.random() * 5) + 1;
+            const kana = itemsKana[n] + 'ください';
+            return { fr: n + (n > 1 ? ' unités' : ' unité') + ', s\'il vous plaît.', ja: itemsJa[n] + 'ください', kana, ro: kanaToRomaji(kana), alt: [n + 'つください'], label: 'Quantité' };
+        }
+
+        const spk = { sub: 'reflex', tag: 'all', session: [], idx: 0, card: null, phase: 'prompt', result: null, autoOk: false, results: [], timer: null, seq: 0, dialog: null, hideJa: false, voiceFr: true, listening: false, recog: null };
+        try {
+            spk.voiceFr = localStorage.getItem('spkVoiceFr') !== '0';
+            spk.hideJa = localStorage.getItem('spkHideJa') === '1';
+        } catch {}
+
+        function speakKey(card) { return SPEAK_PREFIX + card.ja; }
+        function speakState(card) { return getCardState(speakKey(card)); }
+
+        function updateSpeakState(card, grade) {
+            if (!card.srs) return;
+            const data = loadSRS();
+            const key = speakKey(card);
+            const cur = data[key] || { score: 0, seen: 0, correct: 0 };
+            cur.seen += 1;
+            if (grade === 'ok') { cur.correct += 1; cur.score = Math.min(5, cur.score + 1); }
+            else if (grade === 'fail') cur.score = Math.max(0, cur.score - 2);
+            cur.lastSeen = Date.now();
+            data[key] = cur;
+            saveSRS(data);
+        }
+
+        function pickSpeakSession(pool, n) {
+            const rest = [...pool];
+            const out = [];
+            while (out.length < n && rest.length) {
+                const weights = rest.map(c => Math.max(1, 6 - speakState(c).score));
+                let r = Math.random() * weights.reduce((a, b) => a + b, 0);
+                let i = 0;
+                for (; i < rest.length; i++) { r -= weights[i]; if (r <= 0) break; }
+                out.push(rest.splice(Math.min(i, rest.length - 1), 1)[0]);
+            }
+            return out;
+        }
+
+        function buildSpeakSession() {
+            if (spk.sub === 'reflex') {
+                const pool = spk.tag === 'all' ? speakBank : speakBank.filter(c => c.tag === spk.tag);
+                return pickSpeakSession(pool.map(c => ({ ...c, srs: true })), 10);
+            }
+            if (spk.sub === 'build') {
+                const out = [];
+                let last = -1;
+                for (let i = 0; i < 10; i++) {
+                    let pi;
+                    do { pi = Math.floor(Math.random() * speakPatterns.length); } while (pi === last);
+                    last = pi;
+                    const p = speakPatterns[pi];
+                    const s = p.slots[Math.floor(Math.random() * p.slots.length)];
+                    out.push({
+                        fr: p.fr.replace('{x}', s[0]), ja: p.ja.replace('{x}', s[1]), kana: (p.kana || p.ja).replace('{x}', s[2]),
+                        ro: p.ro.replace('{x}', s[3]), hint: 'Structure : ' + p.name, srs: true
+                    });
+                }
+                return out;
+            }
+            if (spk.sub === 'numbers') {
+                const out = [];
+                for (let i = 0; i < 10; i++) out.push(genNumberCard());
+                return out;
+            }
+            return [];
+        }
+
+        function cleanJa(s) {
+            return (s || '').replace(/[\s。、！？!?,.，．・「」『』\-]/g, '')
+                .replace(/[Ａ-Ｚａ-ｚ０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+                .replace(/[ァ-ヶ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60))
+                .toLowerCase();
+        }
+
+        function similarity(a, b) {
+            if (a === b) return 1;
+            if (!a.length || !b.length) return 0;
+            const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+            for (let i = 1; i <= a.length; i++) {
+                let diag = prev[0];
+                prev[0] = i;
+                for (let j = 1; j <= b.length; j++) {
+                    const tmp = prev[j];
+                    prev[j] = Math.min(prev[j] + 1, prev[j - 1] + 1, diag + (a[i - 1] === b[j - 1] ? 0 : 1));
+                    diag = tmp;
+                }
+            }
+            return 1 - prev[b.length] / Math.max(a.length, b.length);
+        }
+
+        function matchJa(said, card) {
+            const s = cleanJa(said);
+            const targets = [card.ja, card.kana, ...(card.alt || [])].map(cleanJa);
+            return Math.max(...targets.map(t => similarity(s, t)));
+        }
+
+        function normRo(s) {
+            return normalize(s)
+                .replace(/wo/g, 'o').replace(/hu/g, 'fu').replace(/si/g, 'shi').replace(/ti/g, 'chi').replace(/tu/g, 'tsu')
+                .replace(/zi/g, 'ji').replace(/du/g, 'zu').replace(/sy/g, 'sh').replace(/ty/g, 'ch').replace(/zy/g, 'j')
+                .replace(/ou/g, 'o').replace(/oo/g, 'o').replace(/uu/g, 'u').replace(/aa/g, 'a').replace(/ee/g, 'e').replace(/ii/g, 'i');
+        }
+
+        function matchRo(typed, card) {
+            return similarity(normRo(typed), normRo(card.ro || kanaToRomaji(card.kana)));
+        }
+
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        }
+
+        function startTimer(sec) {
+            stopTimer();
+            const fill = document.getElementById('timer-fill');
+            if (!fill) return;
+            const start = Date.now();
+            spk.timer = setInterval(() => {
+                const left = 1 - (Date.now() - start) / (sec * 1000);
+                if (left <= 0) {
+                    stopTimer();
+                    if (spk.phase === 'prompt' && !spk.listening) speakReveal(null);
+                    return;
+                }
+                fill.style.width = (left * 100) + '%';
+            }, 50);
+        }
+
+        function stopTimer() {
+            if (spk.timer) { clearInterval(spk.timer); spk.timer = null; }
+        }
+
+        function getRecog() {
+            if (spk.recog) return spk.recog;
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) return null;
+            const r = new SR();
+            r.lang = 'ja-JP';
+            r.interimResults = true;
+            r.maxAlternatives = 3;
+            r.onresult = e => {
+                let interim = '';
+                const finals = [];
+                for (let i = e.resultIndex; i < e.results.length; i++) {
+                    const res = e.results[i];
+                    if (res.isFinal) { for (let j = 0; j < res.length; j++) finals.push(res[j].transcript); }
+                    else interim += res[0].transcript;
+                }
+                const t = document.getElementById('speak-transcript');
+                if (t && interim) t.textContent = interim;
+                if (finals.length && spk.phase === 'prompt') {
+                    let best = 0, bestT = finals[0];
+                    finals.forEach(f => { const s = matchJa(f, spk.card); if (s > best) { best = s; bestT = f; } });
+                    speakReveal({ said: bestT, score: best });
+                }
+            };
+            r.onend = () => {
+                spk.listening = false;
+                const b = document.getElementById('mic-btn');
+                if (b) b.classList.remove('listening');
+                const t = document.getElementById('speak-transcript');
+                if (t && spk.phase === 'prompt' && t.textContent === 'Je t\'écoute...') t.textContent = 'Rien entendu. Réessaie ou tape ta réponse.';
+            };
+            r.onerror = () => {
+                spk.listening = false;
+                const b = document.getElementById('mic-btn');
+                if (b) b.classList.remove('listening');
+                const t = document.getElementById('speak-transcript');
+                if (t) t.textContent = 'Micro indisponible, tape ta réponse.';
+            };
+            spk.recog = r;
+            return r;
+        }
+
+        function toggleMic() {
+            const r = getRecog();
+            if (!r) return;
+            if (spk.listening) { try { r.stop(); } catch {} return; }
+            stopTimer();
+            try { speechSynthesis.cancel(); } catch {}
+            try {
+                r.start();
+                spk.listening = true;
+                document.getElementById('mic-btn').classList.add('listening');
+                document.getElementById('speak-transcript').textContent = 'Je t\'écoute...';
+            } catch {}
+        }
+
+        function speakCheckTyped() {
+            if (spk.phase !== 'prompt') return;
+            const input = document.getElementById('speak-input');
+            const val = (input ? input.value : '').trim();
+            if (!val) return;
+            const hasJa = /[぀-ヿ一-龯]/.test(val);
+            speakReveal({ said: val, score: hasJa ? matchJa(val, spk.card) : matchRo(val, spk.card) });
+        }
+
+        function speakReveal(result) {
+            if (spk.phase !== 'prompt') return;
+            stopTimer();
+            if (spk.listening) { try { spk.recog.stop(); } catch {} spk.listening = false; }
+            spk.phase = 'reveal';
+            spk.result = result || { timeout: true };
+            spk.autoOk = !!(result && result.score >= 0.8);
+            if (spk.autoOk) { updateSpeakState(spk.card, 'ok'); spk.results.push('ok'); }
+            renderSpeak();
+            speak(spk.card.ja);
+        }
+
+        function speakGrade(g) {
+            if (spk.phase !== 'reveal' || spk.autoOk) return;
+            updateSpeakState(spk.card, g);
+            spk.results.push(g);
+            speakNext();
+        }
+
+        function speakNext() {
+            spk.idx++;
+            if (spk.idx >= spk.session.length) { spk.phase = 'summary'; renderSpeak(); return; }
+            loadSpeakCard();
+        }
+
+        function loadSpeakCard() {
+            spk.card = spk.session[spk.idx];
+            spk.phase = 'prompt';
+            spk.result = null;
+            spk.autoOk = false;
+            const seq = ++spk.seq;
+            renderSpeak();
+            const sec = spk.card.srs ? Math.max(3, 8 - speakState(spk.card).score) : 6;
+            const go = () => { if (seq === spk.seq && spk.phase === 'prompt') startTimer(sec); };
+            if (spk.sub === 'dialog' && spk.card.partner) speak(spk.card.partner.ja, { onend: go });
+            else if (spk.voiceFr && spk.sub !== 'dialog') speak(spk.card.fr.replace(/\(.*?\)/g, ''), { lang: 'fr-FR', rate: 1, onend: go });
+            else go();
+        }
+
+        function shadow(n) {
+            if (n <= 0) return;
+            speak(spk.card.ja, { onend: () => setTimeout(() => shadow(n - 1), 1200) });
+        }
+
+        function showSpeakHint(btn) {
+            btn.outerHTML = '<div class="answer-sub">' + escapeHtml(spk.card.hint) + '</div>';
+        }
+
+        function startSpeak() {
+            stopTimer();
+            spk.results = [];
+            spk.idx = 0;
+            if (spk.sub === 'dialog') { spk.phase = 'choose'; spk.dialog = null; renderSpeak(); return; }
+            spk.session = buildSpeakSession();
+            loadSpeakCard();
+        }
+
+        function startDialog(i) {
+            const d = speakDialogs[i];
+            spk.dialog = d;
+            spk.results = [];
+            spk.idx = 0;
+            spk.session = d.turns.map(t => ({ ...t.you, partner: t.p, srs: true }));
+            loadSpeakCard();
+        }
+
+        function setSpeakSub(sub) {
+            spk.sub = sub;
+            document.querySelectorAll('#speak-submodes .chip').forEach(c => c.classList.toggle('active', c.dataset.sub === sub));
+            renderSpeakFilters();
+            startSpeak();
+        }
+
+        function setSpeakTag(tag) {
+            spk.tag = tag;
+            renderSpeakFilters();
+            startSpeak();
+        }
+
+        function toggleVoiceFr() {
+            spk.voiceFr = !spk.voiceFr;
+            try { localStorage.setItem('spkVoiceFr', spk.voiceFr ? '1' : '0'); } catch {}
+            renderSpeakFilters();
+        }
+
+        function toggleHideJa() {
+            spk.hideJa = !spk.hideJa;
+            try { localStorage.setItem('spkHideJa', spk.hideJa ? '1' : '0'); } catch {}
+            renderSpeakFilters();
+            if (spk.phase === 'prompt' || spk.phase === 'reveal') renderSpeak();
+        }
+
+        function renderSpeakFilters() {
+            let html = '';
+            if (spk.sub === 'reflex') {
+                Object.entries(speakTags).forEach(([k, v]) => {
+                    html += '<button class="chip' + (spk.tag === k ? ' active' : '') + '" onclick="setSpeakTag(\'' + k + '\')">' + v + '</button>';
+                });
+            }
+            if (spk.sub === 'dialog') html += '<button class="chip' + (spk.hideJa ? ' active' : '') + '" onclick="toggleHideJa()">Oreille seule</button>';
+            else html += '<button class="chip' + (spk.voiceFr ? ' active' : '') + '" onclick="toggleVoiceFr()">Voix FR</button>';
+            document.getElementById('speak-filters').innerHTML = html;
+        }
+
+        function renderSpeak() {
+            const stage = document.getElementById('speak-stage');
+            if (spk.phase === 'choose') {
+                stage.innerHTML = '<div class="speak-label">Choisis une scène. Le partenaire parle, tu réponds à voix haute.</div>'
+                    + speakDialogs.map((d, i) => '<button class="btn btn-reveal" onclick="startDialog(' + i + ')">' + escapeHtml(d.title) + '</button>').join('');
+                return;
+            }
+            if (spk.phase === 'summary') {
+                const ok = spk.results.filter(r => r === 'ok').length;
+                const meh = spk.results.filter(r => r === 'meh').length;
+                const fail = spk.results.filter(r => r === 'fail').length;
+                let html = '<div class="session-summary"><div class="speak-label">Session terminée</div><div class="big">' + ok + '/' + spk.session.length + '</div>'
+                    + '<div class="answer-sub">' + meh + ' avec hésitation · ' + fail + ' raté(s)</div></div>';
+                if (spk.sub === 'dialog') {
+                    html += '<button class="btn btn-check" onclick="startDialog(' + speakDialogs.indexOf(spk.dialog) + ')">Rejouer la scène</button>'
+                        + '<button class="btn btn-reveal" onclick="startSpeak()">Autre scène</button>';
+                } else {
+                    html += '<button class="btn btn-check" onclick="startSpeak()">Encore 10</button>';
+                }
+                stage.innerHTML = html;
+                return;
+            }
+
+            const c = spk.card;
+            const hasMic = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+            let html = '';
+            if (c.partner) {
+                html += '<div class="partner-line' + (spk.hideJa ? ' hidden-ja' : '') + '" onclick="this.classList.toggle(\'hidden-ja\')">'
+                    + '<div class="who">' + escapeHtml(c.partner.who) + '</div><div class="ja">' + escapeHtml(c.partner.kana || c.partner.ja) + '</div>'
+                    + '<div class="fr">' + escapeHtml(c.partner.fr) + (c.partner.kana ? ' · ' + escapeHtml(c.partner.ja) : '') + '</div></div>';
+            }
+            const label = c.label || (spk.sub === 'dialog' ? spk.dialog.title : spk.sub === 'build' ? 'Construis la phrase' : speakTags[c.tag] || '');
+            html += '<div class="speak-label">' + escapeHtml(label) + ' · ' + (spk.idx + 1) + '/' + spk.session.length + '</div>';
+            html += '<div class="speak-prompt">' + escapeHtml(c.fr) + '</div>';
+
+            if (spk.phase === 'prompt') {
+                html += '<div class="speak-label">Dis-le en japonais, à voix haute</div>';
+                html += '<div class="timer"><div class="timer-fill" id="timer-fill"></div></div>';
+                if (hasMic) {
+                    html += '<div class="mic-row"><button class="mic-btn" id="mic-btn" onclick="toggleMic()" aria-label="Parler">'
+                        + '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></button></div>';
+                }
+                html += '<div class="transcript" id="speak-transcript"></div>';
+                html += '<div class="input-group"><input type="text" id="speak-input" placeholder="' + (hasMic ? 'ou tape en romaji / kana' : 'Tape en romaji / kana') + '" autocomplete="off" oninput="stopTimer()" onkeydown="if(event.key===\'Enter\')speakCheckTyped()"></div>';
+                html += '<button class="btn btn-check" onclick="speakCheckTyped()">Vérifier</button>';
+                if (c.hint) html += '<button class="btn btn-reveal" onclick="showSpeakHint(this)">Indice</button>';
+                html += '<button class="btn btn-reveal" onclick="speakReveal(null)">Je ne sais pas</button>';
+            } else {
+                const r = spk.result || {};
+                let fb;
+                if (spk.autoOk) fb = '<span class="correct">Bien dit !</span>';
+                else if (r.timeout || !r.said) fb = '<span class="wrong">Trop lent ou pas de réponse.</span><br><small>Écoute, puis répète trois fois à voix haute.</small>';
+                else fb = '<span class="wrong">Pas tout à fait.</span><br><small>Entendu : ' + escapeHtml(r.said) + '</small>';
+                html += '<div class="answer-ja">' + escapeHtml(c.kana) + '</div>';
+                html += '<div class="answer-sub">' + (c.ja !== c.kana ? escapeHtml(c.ja) + ' · ' : '') + escapeHtml(c.ro) + '</div>';
+                if (c.hint) html += '<div class="answer-sub">' + escapeHtml(c.hint) + '</div>';
+                html += '<div class="audio-row"><button class="btn" onclick="speak(spk.card.ja)">Écouter</button>'
+                    + '<button class="btn" onclick="speak(spk.card.ja,{rate:0.6})">Lent</button>'
+                    + '<button class="btn" onclick="shadow(3)">Répéter x3</button></div>';
+                html += '<div class="feedback-line">' + fb + '</div>';
+                if (spk.autoOk) {
+                    html += '<button class="btn btn-next" style="display:block" onclick="speakNext()">Suivant</button>';
+                } else {
+                    html += '<div class="speak-label">Honnêtement, tu l\'aurais sorti devant quelqu\'un ?</div>'
+                        + '<div class="grade-row"><button class="btn btn-fail" onclick="speakGrade(\'fail\')">Non</button>'
+                        + '<button class="btn btn-meh" onclick="speakGrade(\'meh\')">Avec hésitation</button>'
+                        + '<button class="btn btn-ok" onclick="speakGrade(\'ok\')">Oui</button></div>';
+                }
+            }
+            stage.innerHTML = html;
+            if (spk.phase === 'prompt' && !hasMic) {
+                const i = document.getElementById('speak-input');
+                if (i) i.focus();
+            }
+        }
+
+        document.addEventListener('keydown', e => {
+            if (currentMode !== 'speak' || e.key !== 'Enter' || e.target.tagName === 'INPUT') return;
+            if (spk.phase === 'reveal' && spk.autoOk) speakNext();
+        });
 
         initTTS();
         resetQuiz();
