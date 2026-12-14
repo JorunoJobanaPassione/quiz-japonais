@@ -2,773 +2,190 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#0a0a0a">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0e0f12">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Nihongo">
     <link rel="apple-touch-icon" href="icon-180.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
     <title>Quiz Japonais</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
         :root {
-            --bg: #0a0a0a;
-            --bg-card: #141414;
-            --bg-hover: #1a1a1a;
-            --text: #ffffff;
-            --text-muted: #888888;
-            --accent: #3b82f6;
-            --success: #22c55e;
-            --error: #ef4444;
-            --warning: #f59e0b;
-        }
-
-        body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            min-height: 100dvh;
-            display: flex;
-            flex-direction: column;
-            overflow-x: hidden;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 500px;
-            margin: 0 auto;
-            padding: 1rem;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .header {
-            text-align: center;
-            padding: 1.5rem 0 1rem;
-        }
-
-        .header h1 {
-            font-size: 1.5rem;
-            font-weight: 700;
-        }
-
-        .mode-toggle {
-            display: flex;
-            justify-content: center;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .mode-btn {
-            background: var(--bg-card);
-            color: var(--text-muted);
-            border: 2px solid transparent;
-            padding: 0.5rem 1rem;
-            border-radius: 0.5rem;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-
-        .mode-btn.active {
-            border-color: var(--accent);
-            color: var(--text);
-        }
-
-        .tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            justify-content: center;
-            margin-bottom: 1.5rem;
-        }
-
-        .tab {
-            background: var(--bg-card);
-            color: var(--text-muted);
-            border: 2px solid transparent;
-            padding: 0.6rem 1rem;
-            border-radius: 0.75rem;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-
-        .tab.active {
-            border-color: var(--accent);
-            color: var(--text);
-        }
-
-        .tab:hover {
-            background: var(--bg-hover);
-        }
-
-        .quiz-box {
-            background: var(--bg-card);
-            border-radius: 1rem;
-            padding: 1.5rem;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        #question {
-            font-size: 4rem;
-            font-weight: 700;
-            text-align: center;
-            margin: 1.5rem 0;
-            min-height: 5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        #hint {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            text-align: center;
-            margin-bottom: 1.5rem;
-            min-height: 1.2em;
-        }
-
-        .input-group {
-            margin-bottom: 1rem;
-        }
-
-        input[type="text"] {
-            width: 100%;
-            padding: 1rem;
-            border-radius: 0.75rem;
-            border: 2px solid var(--bg-hover);
-            background: var(--bg);
-            color: var(--text);
-            font-size: 1.1rem;
-            text-align: center;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        input[type="text"]:focus {
-            border-color: var(--accent);
-        }
-
-        input[type="text"]::placeholder {
-            color: var(--text-muted);
-        }
-
-        .btn {
-            width: 100%;
-            border: none;
-            padding: 1rem;
-            border-radius: 0.75rem;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.15s;
-            -webkit-tap-highlight-color: transparent;
-            margin-bottom: 0.5rem;
-        }
-
-        .btn:active {
-            transform: scale(0.98);
-        }
-
-        .btn-check {
-            background: var(--accent);
-            color: white;
-        }
-
-        .btn-next {
-            background: var(--success);
-            color: white;
-            display: none;
-        }
-
-        .btn-reveal {
-            background: var(--bg-hover);
-            color: var(--text);
-            border: 2px solid var(--text-muted);
-        }
-
-        #feedback {
-            text-align: center;
-            font-size: 1.1rem;
-            min-height: 3em;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            margin: 0.5rem 0;
-        }
-
-        .correct {
-            color: var(--success);
-            font-weight: 600;
-        }
-
-        .wrong {
-            color: var(--error);
-            font-weight: 600;
-        }
-
-        #feedback small {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-top: 0.25rem;
-        }
-
-        .score-board {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.75rem;
-            margin-top: auto;
-            padding-top: 1rem;
-        }
-
-        .stat-card {
-            background: var(--bg);
-            border-radius: 0.75rem;
-            padding: 1rem;
-            text-align: center;
-        }
-
-        .stat-value {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text);
-        }
-
-        .stat-value.accent {
-            color: var(--accent);
-        }
-
-        .stat-label {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-top: 0.25rem;
-        }
-
-        .progress-bar {
-            height: 4px;
-            background: var(--bg);
-            border-radius: 2px;
-            margin-top: 1rem;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: var(--accent);
-            transition: width 0.3s;
-            border-radius: 2px;
-        }
-
-        .question-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-            margin: 1.5rem 0 0.25rem;
-        }
-
-        .question-row #question {
-            margin: 0;
-        }
-
-        .tts-btn {
-            background: var(--bg-hover);
-            border: none;
-            color: var(--text-muted);
-            width: 2.5rem;
-            height: 2.5rem;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            transition: all 0.2s;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .tts-btn:hover, .tts-btn:active {
-            background: var(--accent);
-            color: white;
-        }
-
-        .tts-btn svg {
-            width: 1.1rem;
-            height: 1.1rem;
-        }
-
-        .mastery-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 0.5rem;
-            justify-content: center;
-            width: 100%;
-        }
-
-        .mastery-dots {
-            display: inline-flex;
-            gap: 3px;
-        }
-
-        .mastery-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--bg-hover);
-        }
-
-        .mastery-dot.filled {
-            background: var(--accent);
-        }
-
-        .mastery-dot.mastered {
-            background: var(--success);
-        }
-
-        .header-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-            position: relative;
-        }
-
-        .stats-btn {
-            position: absolute;
-            right: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            background: var(--bg-card);
-            color: var(--text-muted);
-            border: none;
-            padding: 0.4rem 0.7rem;
-            border-radius: 0.5rem;
-            font-size: 0.75rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .stats-btn:hover, .stats-btn:active {
-            background: var(--bg-hover);
-            color: var(--text);
-        }
-
-        .modal {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.7);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 100;
-            padding: 1rem;
-        }
-
-        .modal-content {
-            background: var(--bg-card);
-            border-radius: 1rem;
-            padding: 1.5rem;
-            width: 100%;
-            max-width: 460px;
-            max-height: 85vh;
-            overflow-y: auto;
-        }
-
-        .modal-content h2 {
-            font-size: 1.2rem;
-            margin-bottom: 1rem;
-            text-align: center;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .stats-grid .stat-card {
-            background: var(--bg);
-        }
-
-        .stats-section-title {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin: 1rem 0 0.5rem;
-        }
-
-        .weak-card {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0.6rem 0.8rem;
-            background: var(--bg);
-            border-radius: 0.5rem;
-            margin-bottom: 0.4rem;
-            font-size: 0.9rem;
-        }
-
-        .weak-card .wc-q {
-            font-weight: 600;
-            font-size: 1.1rem;
-        }
-
-        .weak-card .wc-meta {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-        }
-
-        .weak-card .wc-meta .wc-fail {
-            color: var(--error);
-            font-weight: 600;
-        }
-
-        .modal-actions {
-            display: flex;
-            gap: 0.5rem;
-            margin-top: 1rem;
-        }
-
-        .modal-actions .btn {
-            margin-bottom: 0;
-            flex: 1;
-        }
-
-        .btn-danger {
-            background: transparent;
-            color: var(--error);
-            border: 2px solid var(--error);
-        }
-
-        .chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
-            justify-content: center;
-            margin-bottom: 0.75rem;
-        }
-
-        .chip {
-            background: var(--bg);
-            color: var(--text-muted);
-            border: 1px solid var(--bg-hover);
-            padding: 0.4rem 0.75rem;
-            border-radius: 999px;
-            font-size: 0.8rem;
-            cursor: pointer;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .chip.active {
-            border-color: var(--accent);
-            color: var(--text);
-        }
-
-        .speak-label {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-muted);
-            text-align: center;
-            margin: 0.25rem 0;
-        }
-
-        .speak-prompt {
-            font-size: 1.5rem;
-            font-weight: 700;
-            text-align: center;
-            margin: 0.75rem 0;
-            min-height: 2.5rem;
-        }
-
-        .timer {
-            height: 4px;
-            background: var(--bg);
-            border-radius: 2px;
-            overflow: hidden;
-            margin: 0.5rem 0 1rem;
-        }
-
-        .timer-fill {
-            height: 100%;
-            background: var(--warning);
-            width: 100%;
-        }
-
-        .mic-row {
-            display: flex;
-            justify-content: center;
-            margin: 0.5rem 0;
-        }
-
-        .mic-btn {
-            width: 4.5rem;
-            height: 4.5rem;
-            border-radius: 50%;
-            border: none;
-            background: var(--bg-hover);
-            color: var(--text);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .mic-btn.listening {
-            background: var(--error);
-            animation: pulse 1s infinite;
-        }
-
-        .mic-btn svg {
-            width: 1.8rem;
-            height: 1.8rem;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.08); }
-        }
-
-        .transcript {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            min-height: 1.4em;
-            margin-bottom: 0.5rem;
-        }
-
-        .answer-ja {
-            font-size: 1.9rem;
-            font-weight: 700;
-            text-align: center;
-            margin-top: 0.5rem;
-        }
-
-        .answer-sub {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-top: 0.25rem;
-        }
-
-        .feedback-line {
-            text-align: center;
-            font-size: 1rem;
-            margin: 0.5rem 0;
-        }
-
-        .feedback-line small {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-        }
-
-        .grade-row {
-            display: flex;
-            gap: 0.5rem;
-            margin-top: 0.5rem;
-        }
-
-        .grade-row .btn {
-            flex: 1;
-            margin-bottom: 0;
-            font-size: 0.85rem;
-            padding: 0.9rem 0.25rem;
-        }
-
-        .btn-fail {
-            background: transparent;
-            border: 2px solid var(--error);
-            color: var(--error);
-        }
-
-        .btn-meh {
-            background: transparent;
-            border: 2px solid var(--warning);
-            color: var(--warning);
-        }
-
-        .btn-ok {
-            background: var(--success);
-            color: white;
-        }
-
-        .audio-row {
-            display: flex;
-            gap: 0.5rem;
-            justify-content: center;
-            margin: 0.75rem 0;
-        }
-
-        .audio-row .btn {
-            width: auto;
-            padding: 0.6rem 0.9rem;
-            margin: 0;
-            background: var(--bg-hover);
-            color: var(--text);
-            font-size: 0.85rem;
-        }
-
-        .partner-line {
-            background: var(--bg);
-            border-radius: 0.75rem;
-            padding: 0.9rem 1rem;
-            margin-bottom: 0.75rem;
-            cursor: pointer;
-        }
-
-        .partner-line .who {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .partner-line .ja {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin: 0.25rem 0;
-            transition: filter 0.2s;
-        }
-
-        .partner-line .fr {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        .partner-line.hidden-ja .ja,
-        .partner-line.hidden-ja .fr {
-            filter: blur(6px);
-        }
-
-        .session-summary {
-            text-align: center;
-            padding: 1rem 0;
-        }
-
-        .session-summary .big {
-            font-size: 3rem;
-            font-weight: 700;
-            color: var(--accent);
-        }
+            --bg: #0e0f12;
+            --card: #181a1f;
+            --card2: #262931;
+            --line: #2a2d35;
+            --line2: #3a3d47;
+            --ink: #f3f1ec;
+            --muted: #9a9ca5;
+            --accent: #e9c84a;
+            --onaccent: #17140a;
+            --ok: #7ed6a0;
+            --onok: #0c1f14;
+            --fail: #ff9c8c;
+            --failbg: #3a1e1c;
+            --mehbg: #33290f;
+            --jp: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Hiragino Sans', sans-serif;
+            --ui: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        }
+
+        html, body { height: 100%; }
+        body { background: var(--bg); color: var(--ink); font-family: var(--ui); overflow: hidden; -webkit-user-select: none; user-select: none; }
+        button { font: inherit; color: inherit; border: none; background: none; cursor: pointer; text-align: left; }
+        button:active { transform: scale(.985); }
+
+        #app {
+            height: 100vh; height: 100dvh; max-width: 480px; margin: 0 auto;
+            padding: calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 16px);
+            display: flex; flex-direction: column; gap: 14px;
+        }
+
+        .jp { font-family: var(--jp); }
+        .muted { color: var(--muted); }
+        .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: none; }
+        .scroll { flex: 1; min-height: 0; overflow: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 10px; }
+        .scroll::-webkit-scrollbar, .stage::-webkit-scrollbar, .center::-webkit-scrollbar { display: none; }
+        .over { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 6px 4px 0; flex: none; }
+        .pills { display: flex; flex-wrap: wrap; gap: 8px; flex: none; }
+        .pill { height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid var(--line); font-size: 15px; font-weight: 600; flex: none; }
+        .pill.solid { background: var(--card); font-size: 14px; padding: 0 16px; }
+        .cta { height: 76px; flex: none; border-radius: 26px; background: var(--accent); color: var(--onaccent); font-size: 21px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 12px; }
+        .btn-card { height: 60px; flex: none; border-radius: 22px; background: var(--card); font-size: 17px; font-weight: 600; text-align: center; }
+
+        /* Accueil */
+        .head { padding: 6px 4px 0; }
+        .hello { font-family: var(--jp); font-size: 26px; font-weight: 700; }
+        .sub13 { font-size: 13px; color: var(--muted); }
+        .streak { background: var(--card); border-radius: 18px; padding: 12px 16px; font-size: 14px; color: var(--muted); }
+        .days { display: flex; gap: 7px; }
+        .day { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; background: var(--card2); color: var(--muted); }
+        .day.on { background: var(--accent); color: var(--onaccent); }
+        .step { background: var(--card); border: 1.5px solid var(--card); border-radius: 22px; padding: 16px 18px; display: flex; gap: 14px; align-items: center; flex: none; }
+        .step.next { border-color: var(--accent); padding: 18px; align-items: flex-start; }
+        .num { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--line2); color: var(--muted); font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+        .step.next .num { background: var(--accent); border-color: var(--accent); color: var(--onaccent); }
+        .step.done .num { background: var(--ok); border-color: var(--ok); color: var(--onok); }
+        .step-t { font-size: 17px; font-weight: 600; display: block; }
+        .step.next .step-t { font-size: 19px; font-weight: 700; }
+        .step-s { font-size: 14px; color: var(--muted); line-height: 1.4; display: block; margin-top: 3px; }
+
+        /* Session */
+        .bar { display: flex; align-items: center; gap: 12px; height: 48px; flex: none; }
+        .x { width: 44px; height: 44px; border-radius: 50%; background: var(--card); font-size: 22px; color: var(--muted); text-align: center; flex: none; }
+        .x.bare { background: none; font-size: 26px; margin-left: -10px; }
+        .dots { flex: 1; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
+        .segs { flex: 1; display: flex; gap: 5px; }
+        .seg { flex: 1; height: 5px; border-radius: 3px; background: var(--line); }
+        .s-ok { background: var(--ok); }
+        .s-meh { background: var(--accent); }
+        .s-fail { background: var(--fail); }
+        .s-cur { background: var(--ink); }
+        .count { min-width: 44px; text-align: right; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+        .stage { flex: 1; min-height: 0; overflow: auto; scrollbar-width: none; background: var(--card); border-radius: 28px; padding: 24px; display: flex; flex-direction: column; justify-content: safe center; gap: 14px; }
+        .bubble { align-self: flex-start; max-width: 94%; flex: none; background: var(--card2); border-radius: 18px 18px 18px 4px; padding: 12px 16px; display: flex; flex-direction: column; gap: 3px; }
+        .who { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+        .pk { font-family: var(--jp); font-size: 19px; font-weight: 700; line-height: 1.35; }
+        .pf { font-size: 14px; color: var(--muted); }
+        .blur { filter: blur(7px); }
+        .label { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+        .frbtn { height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--line); font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; flex: none; }
+        .frbtn.on { background: var(--accent); border-color: var(--accent); color: var(--onaccent); }
+        .fr { font-size: 27px; font-weight: 600; line-height: 1.25; text-wrap: pretty; flex: none; }
+        .hint { font-size: 15px; color: var(--muted); flex: none; }
+        .answer { display: flex; flex-direction: column; gap: 8px; padding-top: 6px; flex: none; }
+        .kana { font-family: var(--jp); font-size: 34px; font-weight: 700; line-height: 1.3; word-break: break-all; }
+        .small { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 15px; color: var(--muted); }
+        .audio { display: flex; gap: 10px; padding-top: 8px; }
+        .abtn { height: 48px; padding: 0 18px; border-radius: 24px; background: var(--card2); font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .heard { font-size: 14px; color: var(--muted); }
+        .heard.good { color: var(--ok); }
+        .stack { display: flex; flex-direction: column; gap: 10px; flex: none; }
+        .mic { height: 250px; height: min(250px, 30dvh); border-radius: 28px; background: var(--accent); color: var(--onaccent); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; font-size: 19px; font-weight: 700; text-align: center; padding: 0 20px; }
+        .mic-ic { position: relative; width: 88px; height: 88px; display: flex; align-items: center; justify-content: center; }
+        .ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--onaccent); animation: pulse 1.2s ease-out infinite; }
+        @keyframes pulse { 0% { transform: scale(.92); opacity: .9; } 100% { transform: scale(1.35); opacity: 0; } }
+        .ask { font-size: 15px; color: var(--muted); text-align: center; padding: 2px 0; }
+        .note { font-size: 15px; font-weight: 600; text-align: center; color: var(--accent); }
+        .g { height: 66px; border-radius: 22px; font-size: 18px; font-weight: 700; text-align: center; }
+        .g.no { background: var(--failbg); color: var(--fail); }
+        .g.meh { background: var(--mehbg); color: var(--accent); }
+        .g.yes { height: 84px; border-radius: 26px; background: var(--ok); color: var(--onok); font-size: 21px; }
+
+        /* Bilan */
+        .sum { flex: 1; min-height: 0; background: var(--card); border-radius: 28px; padding: 28px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+        .otsu { font-family: var(--jp); font-size: 34px; font-weight: 700; }
+        .big { font-size: 104px; font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--accent); padding-top: 18px; }
+        .big span { color: var(--muted); font-weight: 500; }
+
+        /* Choix */
+        .title { font-size: 32px; font-weight: 700; letter-spacing: -.02em; flex: none; }
+        .help { font-size: 16px; color: var(--muted); line-height: 1.4; flex: none; }
+        .toggle { align-self: flex-start; height: 48px; padding: 0 18px; border-radius: 24px; border: 1.5px solid var(--ink); font-size: 16px; font-weight: 600; flex: none; }
+        .toggle.on { background: var(--ink); color: var(--bg); }
+        .bottom { flex: 1; min-height: 0; overflow: auto; scrollbar-width: none; display: flex; flex-direction: column; }
+        .bottom > :first-child { margin-top: auto; }
+        .line { min-height: 64px; width: 100%; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--card); border-radius: 20px; padding: 10px 18px; margin-bottom: 8px; }
+        .line.cat { min-height: 60px; }
+        .line-t { font-size: 18px; font-weight: 600; display: block; }
+        .line.cat .line-t { font-size: 17px; }
+        .line-s { font-size: 14px; color: var(--muted); display: block; white-space: nowrap; }
+        .chev { font-size: 22px; color: var(--muted); }
+        .lead { display: flex; align-items: center; gap: 14px; }
+        .glyph { width: 56px; font-family: var(--jp); font-size: 22px; font-weight: 700; flex: none; }
+        .seg2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 16px; flex: none; }
+        .seg2 button { height: 48px; border-radius: 12px; font-size: 16px; font-weight: 600; text-align: center; }
+        .seg2 .on { background: var(--ink); color: var(--bg); }
+
+        /* Lecture */
+        .center { flex: 1; min-height: 0; overflow: auto; scrollbar-width: none; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 14px; text-align: center; }
+        .q { font-family: var(--jp); font-weight: 700; line-height: 1.2; word-break: break-all; flex: none; }
+        .round { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); display: flex; align-items: center; justify-content: center; flex: none; }
+        .ans-box { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 16px; align-self: stretch; flex: none; }
+        .fb { font-size: 16px; font-weight: 700; }
+        .fb.ok { color: var(--ok); }
+        .fb.ko { color: var(--fail); }
+        .ans { font-size: 28px; font-weight: 700; }
+        .field { height: 60px; width: 100%; border-radius: 18px; border: 1.5px solid var(--ink); background: var(--card); font: inherit; font-size: 19px; text-align: center; color: var(--ink); outline: none; padding: 0 16px; -webkit-user-select: text; user-select: text; }
+        .act { height: 66px; flex: none; border-radius: 18px; background: var(--accent); color: var(--onaccent); font-size: 19px; font-weight: 700; text-align: center; }
+        .act.tall { height: 92px; background: var(--ink); color: var(--bg); }
+        .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex: none; }
+        .two button { height: 92px; border-radius: 18px; font-size: 17px; font-weight: 700; text-align: center; }
+        .two .ko { border: 1.5px solid var(--fail); color: var(--fail); }
+        .two .ok { background: var(--ok); color: var(--onok); }
+
+        /* Progression */
+        .h1 { font-size: 28px; font-weight: 700; padding: 6px 4px 0; flex: none; }
+        .card { background: var(--card); border-radius: 22px; padding: 20px; flex: none; }
+        .ready { display: flex; align-items: center; gap: 16px; }
+        .ready b { font-size: 64px; font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--accent); }
+        .ready div { font-size: 16px; line-height: 1.35; }
+        .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex: none; }
+        .tile { background: var(--card); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+        .tile-r { display: flex; justify-content: space-between; font-size: 15px; }
+        .tile-r b { font-weight: 600; }
+        .tile-r span { color: var(--muted); font-variant-numeric: tabular-nums; }
+        .track { height: 6px; border-radius: 3px; background: var(--line); }
+        .track i { display: block; height: 6px; border-radius: 3px; background: var(--ok); }
+        .weak { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+        .weak .over { padding: 0; }
+        .wk { font-family: var(--jp); font-size: 20px; font-weight: 700; display: block; }
+        .fails { font-size: 13px; font-weight: 600; color: var(--fail); white-space: nowrap; }
+        .go { height: 54px; border-radius: 18px; background: var(--accent); color: var(--onaccent); font-size: 16px; font-weight: 700; text-align: center; }
+        .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; flex: none; }
+        .rt { background: var(--card); border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+        .rt b { font-size: 22px; font-weight: 700; }
+        .rt span { font-size: 13px; color: var(--muted); }
+        .reset { height: 44px; flex: none; align-self: center; font-size: 13px; color: var(--muted); text-decoration: underline; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <div class="header-row">
-                <h1>Quiz Japonais</h1>
-                <button class="stats-btn" onclick="openStats()">Stats</button>
-            </div>
-        </div>
-
-        <div class="mode-toggle">
-            <button class="mode-btn active" onclick="setMode('quiz')">Quiz</button>
-            <button class="mode-btn" onclick="setMode('flashcard')">Flashcards</button>
-            <button class="mode-btn" onclick="setMode('speak')">Parler</button>
-        </div>
-
-        <div class="tabs" id="tabs">
-            <button class="tab active" onclick="setCategory('hiragana')">Hiragana</button>
-            <button class="tab" onclick="setCategory('katakana')">Katakana</button>
-            <button class="tab" onclick="setCategory('kanji')">Kanji</button>
-            <button class="tab" onclick="setCategory('panneaux')">Panneaux</button>
-            <button class="tab" onclick="setCategory('voyage')">Voyage</button>
-            <button class="tab" onclick="setCategory('minna')">Minna</button>
-            <button class="tab" onclick="setCategory('minnaKanji')">Kanji Minna</button>
-            <button class="tab" onclick="setCategory('vocab')">Vocab</button>
-            <button class="tab" onclick="setCategory('all')">Tout</button>
-        </div>
-
-        <div class="quiz-box" id="speak-box" style="display:none;">
-            <div class="chips" id="speak-submodes">
-                <button class="chip active" data-sub="reflex" onclick="setSpeakSub('reflex')">Réflexe</button>
-                <button class="chip" data-sub="build" onclick="setSpeakSub('build')">Construction</button>
-                <button class="chip" data-sub="dialog" onclick="setSpeakSub('dialog')">Dialogue</button>
-                <button class="chip" data-sub="numbers" onclick="setSpeakSub('numbers')">Chiffres</button>
-            </div>
-            <div class="chips" id="speak-filters"></div>
-            <div id="speak-stage"></div>
-        </div>
-
-        <div class="quiz-box" id="quiz-box">
-            <div class="question-row">
-                <div id="question">あ</div>
-                <button class="tts-btn" id="btn-tts" onclick="speakCurrent()" aria-label="Ecouter">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
-                </button>
-            </div>
-            <div class="mastery-badge" id="mastery-badge">
-                <span id="mastery-label">Nouveau</span>
-                <span class="mastery-dots" id="mastery-dots"></span>
-            </div>
-            <div id="hint"></div>
-
-            <div class="input-group" id="input-area">
-                <input type="text" id="user-input" placeholder="Ta reponse..." autocomplete="off">
-            </div>
-
-            <button class="btn btn-check" id="btn-check" onclick="checkAnswer()">Verifier</button>
-            <button class="btn btn-reveal" id="btn-reveal" onclick="revealAnswer()" style="display:none;">Reveler</button>
-            <button class="btn btn-next" id="btn-next" onclick="nextQuestion()">Suivant</button>
-
-            <div id="feedback"></div>
-
-            <div class="score-board">
-                <div class="stat-card">
-                    <div class="stat-value" id="correct-count">0</div>
-                    <div class="stat-label">Correct</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value" id="total-count">0</div>
-                    <div class="stat-label">Total</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value accent" id="percentage">0%</div>
-                    <div class="stat-label">Score</div>
-                </div>
-            </div>
-
-            <div class="progress-bar">
-                <div class="progress-fill" id="progress" style="width: 0%"></div>
-            </div>
-        </div>
-    </div>
-
-    <div id="stats-modal" class="modal" style="display:none;" onclick="closeStatsBackdrop(event)">
-        <div class="modal-content">
-            <h2>Ma progression</h2>
-            <div id="stats-content"></div>
-            <div class="modal-actions">
-                <button class="btn btn-danger" onclick="resetProgress()">Reset progression</button>
-                <button class="btn btn-check" onclick="closeStats()">Fermer</button>
-            </div>
-        </div>
-    </div>
+    <div id="app"></div>
 
     <script>
         const data = {
@@ -1472,13 +889,6 @@
 
         const SRS_KEY = 'kanjiQuizSRS_v1';
 
-        let currentCategory = 'hiragana';
-        let currentMode = 'quiz';
-        let currentCard = null;
-        let correctCount = 0;
-        let totalCount = 0;
-        let currentPool = [];
-        let answered = false;
         let jaVoice = null;
         let frVoice = null;
 
@@ -1509,22 +919,6 @@
             cur.lastSeen = Date.now();
             data[key] = cur;
             saveSRS(data);
-        }
-
-        function pickWeighted(pool, exclude) {
-            const weights = pool.map(c => {
-                if (c === exclude) return 0;
-                const s = getCardState(c.q).score;
-                return Math.max(1, 6 - s);
-            });
-            const total = weights.reduce((a, b) => a + b, 0);
-            if (total === 0) return pool[Math.floor(Math.random() * pool.length)];
-            let r = Math.random() * total;
-            for (let i = 0; i < pool.length; i++) {
-                r -= weights[i];
-                if (r <= 0) return pool[i];
-            }
-            return pool[pool.length - 1];
         }
 
         function initTTS() {
@@ -1566,100 +960,6 @@
             } catch { if (onend) onend(); }
         }
 
-        function speakCurrent() {
-            if (currentCard) speak(currentCard.q);
-        }
-
-        function setCategory(cat) {
-            currentCategory = cat;
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            event.target.classList.add('active');
-            resetQuiz();
-        }
-
-        function setMode(mode) {
-            currentMode = mode;
-            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-            event.target.classList.add('active');
-
-            const speakOn = mode === 'speak';
-            document.getElementById('speak-box').style.display = speakOn ? 'flex' : 'none';
-            document.getElementById('quiz-box').style.display = speakOn ? 'none' : 'flex';
-            document.getElementById('tabs').style.display = speakOn ? 'none' : 'flex';
-            if (speakOn) {
-                renderSpeakFilters();
-                startSpeak();
-                return;
-            }
-            stopTimer();
-
-            if (mode === 'flashcard') {
-                document.getElementById('input-area').style.display = 'none';
-                document.getElementById('btn-check').style.display = 'none';
-                document.getElementById('btn-reveal').style.display = 'block';
-            } else {
-                document.getElementById('input-area').style.display = 'block';
-                document.getElementById('btn-check').style.display = 'block';
-                document.getElementById('btn-reveal').style.display = 'none';
-            }
-            resetQuiz();
-        }
-
-        function resetQuiz() {
-            if (currentCategory === 'all') {
-                currentPool = [
-                    ...data.hiragana, ...data.katakana, ...data.kanji,
-                    ...data.panneaux, ...data.voyage, ...data.minna, ...data.minnaKanji, ...data.vocab
-                ];
-            } else {
-                currentPool = [...data[currentCategory]];
-            }
-            currentCard = null;
-            correctCount = 0;
-            totalCount = 0;
-            answered = false;
-            nextQuestion();
-            updateScore();
-        }
-
-        function renderMastery(card) {
-            const state = getCardState(card.q);
-            const score = state.score || 0;
-            const labelEl = document.getElementById('mastery-label');
-            const dotsEl = document.getElementById('mastery-dots');
-
-            let label;
-            if (state.seen === 0) label = 'Nouveau';
-            else if (score >= 5) label = 'Maitrise';
-            else if (score >= 3) label = 'Appris';
-            else if (score >= 1) label = 'En cours';
-            else label = 'A revoir';
-            labelEl.textContent = label;
-
-            let dots = '';
-            for (let i = 0; i < 5; i++) {
-                const cls = i < score ? (score >= 5 ? 'mastered' : 'filled') : '';
-                dots += '<span class="mastery-dot ' + cls + '"></span>';
-            }
-            dotsEl.innerHTML = dots;
-        }
-
-        function updateDisplay() {
-            const item = currentCard;
-            document.getElementById('question').textContent = item.q;
-            document.getElementById('hint').textContent = item.h || '';
-            document.getElementById('user-input').value = '';
-            document.getElementById('feedback').innerHTML = '';
-            document.getElementById('btn-next').style.display = 'none';
-            answered = false;
-            renderMastery(item);
-
-            if (currentMode === 'quiz') {
-                document.getElementById('btn-check').style.display = 'block';
-                document.getElementById('user-input').focus();
-            }
-        }
-
         function normalize(str) {
             return str.toLowerCase()
                 .normalize('NFD')
@@ -1668,146 +968,11 @@
                 .trim();
         }
 
-        function checkAnswer() {
-            if (answered) return;
-
-            const userAns = normalize(document.getElementById('user-input').value);
-            if (!userAns) return;
-            const item = currentCard;
-            const correct = item.a.some(ans => normalize(ans) === userAns);
-
-            totalCount++;
-            answered = true;
-            updateCardState(item.q, correct);
-
-            if (correct) {
-                correctCount++;
-                document.getElementById('feedback').innerHTML = '<span class="correct">Bravo !</span>';
-                speak(item.q);
-            } else {
-                document.getElementById('feedback').innerHTML = '<span class="wrong">Dommage !</span><br><small>Reponse: ' + item.a[0] + '</small>';
-                speak(item.q);
-            }
-
-            renderMastery(item);
-            document.getElementById('btn-check').style.display = 'none';
-            document.getElementById('btn-next').style.display = 'block';
-            updateScore();
-        }
-
-        function revealAnswer() {
-            const item = currentCard;
-            document.getElementById('feedback').innerHTML = '<span style="color:var(--accent);">' + item.a[0] + '</span>';
-            document.getElementById('btn-next').style.display = 'block';
-            totalCount++;
-            answered = true;
-            updateCardState(item.q, false);
-            renderMastery(item);
-            speak(item.q);
-            updateScore();
-        }
-
-        function nextQuestion() {
-            const next = pickWeighted(currentPool, currentCard);
-            currentCard = next;
-            updateDisplay();
-
-            if (currentMode === 'flashcard') {
-                document.getElementById('btn-reveal').style.display = 'block';
-            }
-        }
-
-        function updateScore() {
-            document.getElementById('correct-count').textContent = correctCount;
-            document.getElementById('total-count').textContent = totalCount;
-            const pct = totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0;
-            document.getElementById('percentage').textContent = pct + '%';
-            document.getElementById('progress').style.width = pct + '%';
-        }
-
-        document.getElementById('user-input').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                if (!answered) {
-                    checkAnswer();
-                } else {
-                    nextQuestion();
-                }
-            }
-        });
-
         function getAllCards() {
             return [
                 ...data.hiragana, ...data.katakana, ...data.kanji,
                 ...data.panneaux, ...data.voyage, ...data.minna, ...data.minnaKanji, ...data.vocab
             ];
-        }
-
-        function openStats() {
-            const srs = loadSRS();
-            const all = getAllCards();
-            const seen = all.filter(c => srs[c.q] && srs[c.q].seen > 0);
-            const mastered = seen.filter(c => (srs[c.q].score || 0) >= 5);
-            let totalSeen = 0, totalCorrect = 0;
-            seen.forEach(c => { totalSeen += srs[c.q].seen; totalCorrect += srs[c.q].correct || 0; });
-            const acc = totalSeen > 0 ? Math.round(totalCorrect / totalSeen * 100) : 0;
-
-            const weak = seen
-                .map(c => ({ card: c, state: srs[c.q] }))
-                .filter(x => x.state.seen >= 2)
-                .sort((a, b) => {
-                    const ra = (a.state.correct || 0) / a.state.seen;
-                    const rb = (b.state.correct || 0) / b.state.seen;
-                    if (ra !== rb) return ra - rb;
-                    return b.state.seen - a.state.seen;
-                })
-                .slice(0, 8);
-
-            let html = '<div class="stats-grid">';
-            html += '<div class="stat-card"><div class="stat-value">' + seen.length + '</div><div class="stat-label">Cartes vues</div></div>';
-            html += '<div class="stat-card"><div class="stat-value">' + mastered.length + '</div><div class="stat-label">Maitrisees</div></div>';
-            html += '<div class="stat-card"><div class="stat-value">' + totalSeen + '</div><div class="stat-label">Reponses totales</div></div>';
-            html += '<div class="stat-card"><div class="stat-value accent">' + acc + '%</div><div class="stat-label">Precision</div></div>';
-            html += '</div>';
-
-            const spkKeys = Object.keys(srs).filter(k => k.startsWith(SPEAK_PREFIX));
-            const spkMastered = spkKeys.filter(k => (srs[k].score || 0) >= 5).length;
-            html += '<div class="stats-section-title">Parler</div><div class="stats-grid">';
-            html += '<div class="stat-card"><div class="stat-value">' + spkKeys.length + '</div><div class="stat-label">Phrases travaillées</div></div>';
-            html += '<div class="stat-card"><div class="stat-value accent">' + spkMastered + '</div><div class="stat-label">Sorties sans hésiter</div></div>';
-            html += '</div>';
-
-            if (weak.length > 0) {
-                html += '<div class="stats-section-title">Tes points faibles</div>';
-                weak.forEach(({ card, state }) => {
-                    const fails = state.seen - (state.correct || 0);
-                    const rate = Math.round((state.correct || 0) / state.seen * 100);
-                    html += '<div class="weak-card">';
-                    html += '<span class="wc-q">' + card.q + '</span>';
-                    html += '<span class="wc-meta">' + (card.a[0] || '') + ' &middot; <span class="wc-fail">' + fails + ' rate(s)</span> / ' + state.seen + ' &middot; ' + rate + '%</span>';
-                    html += '</div>';
-                });
-            } else {
-                html += '<div class="stats-section-title">Tes points faibles</div>';
-                html += '<div class="weak-card"><span class="wc-meta">Pas encore assez de donnees. Reponds a quelques cartes.</span></div>';
-            }
-
-            document.getElementById('stats-content').innerHTML = html;
-            document.getElementById('stats-modal').style.display = 'flex';
-        }
-
-        function closeStats() {
-            document.getElementById('stats-modal').style.display = 'none';
-        }
-
-        function closeStatsBackdrop(e) {
-            if (e.target.id === 'stats-modal') closeStats();
-        }
-
-        function resetProgress() {
-            if (!confirm('Effacer toute la progression SRS ? Cette action est irreversible.')) return;
-            try { localStorage.removeItem(SRS_KEY); } catch {}
-            closeStats();
-            resetQuiz();
         }
 
         // ---------- Mode Parler ----------
@@ -2073,69 +1238,7 @@
             return { fr: n + (n > 1 ? ' unités' : ' unité') + ', s\'il vous plaît.', ja: itemsJa[n] + 'ください', kana, ro: kanaToRomaji(kana), alt: [n + 'つください'], label: 'Quantité' };
         }
 
-        const spk = { sub: 'reflex', tag: 'all', session: [], idx: 0, card: null, phase: 'prompt', result: null, autoOk: false, results: [], timer: null, seq: 0, dialog: null, hideJa: false, voiceFr: true, listening: false, recog: null };
-        try {
-            spk.voiceFr = localStorage.getItem('spkVoiceFr') !== '0';
-            spk.hideJa = localStorage.getItem('spkHideJa') === '1';
-        } catch {}
-
         function speakKey(card) { return SPEAK_PREFIX + card.ja; }
-        function speakState(card) { return getCardState(speakKey(card)); }
-
-        function updateSpeakState(card, grade) {
-            if (!card.srs) return;
-            const data = loadSRS();
-            const key = speakKey(card);
-            const cur = data[key] || { score: 0, seen: 0, correct: 0 };
-            cur.seen += 1;
-            if (grade === 'ok') { cur.correct += 1; cur.score = Math.min(5, cur.score + 1); }
-            else if (grade === 'fail') cur.score = Math.max(0, cur.score - 2);
-            cur.lastSeen = Date.now();
-            data[key] = cur;
-            saveSRS(data);
-        }
-
-        function pickSpeakSession(pool, n) {
-            const rest = [...pool];
-            const out = [];
-            while (out.length < n && rest.length) {
-                const weights = rest.map(c => Math.max(1, 6 - speakState(c).score));
-                let r = Math.random() * weights.reduce((a, b) => a + b, 0);
-                let i = 0;
-                for (; i < rest.length; i++) { r -= weights[i]; if (r <= 0) break; }
-                out.push(rest.splice(Math.min(i, rest.length - 1), 1)[0]);
-            }
-            return out;
-        }
-
-        function buildSpeakSession() {
-            if (spk.sub === 'reflex') {
-                const pool = spk.tag === 'all' ? speakBank : speakBank.filter(c => c.tag === spk.tag);
-                return pickSpeakSession(pool.map(c => ({ ...c, srs: true })), 10);
-            }
-            if (spk.sub === 'build') {
-                const out = [];
-                let last = -1;
-                for (let i = 0; i < 10; i++) {
-                    let pi;
-                    do { pi = Math.floor(Math.random() * speakPatterns.length); } while (pi === last);
-                    last = pi;
-                    const p = speakPatterns[pi];
-                    const s = p.slots[Math.floor(Math.random() * p.slots.length)];
-                    out.push({
-                        fr: p.fr.replace('{x}', s[0]), ja: p.ja.replace('{x}', s[1]), kana: (p.kana || p.ja).replace('{x}', s[2]),
-                        ro: p.ro.replace('{x}', s[3]), hint: 'Structure : ' + p.name, srs: true
-                    });
-                }
-                return out;
-            }
-            if (spk.sub === 'numbers') {
-                const out = [];
-                for (let i = 0; i < 10; i++) out.push(genNumberCard());
-                return out;
-            }
-            return [];
-        }
 
         function cleanJa(s) {
             return (s || '').replace(/[\s。、！？!?,.，．・「」『』\-]/g, '')
@@ -2166,43 +1269,214 @@
             return Math.max(...targets.map(t => similarity(s, t)));
         }
 
-        function normRo(s) {
-            return normalize(s)
-                .replace(/wo/g, 'o').replace(/hu/g, 'fu').replace(/si/g, 'shi').replace(/ti/g, 'chi').replace(/tu/g, 'tsu')
-                .replace(/zi/g, 'ji').replace(/du/g, 'zu').replace(/sy/g, 'sh').replace(/ty/g, 'ch').replace(/zy/g, 'j')
-                .replace(/ou/g, 'o').replace(/oo/g, 'o').replace(/uu/g, 'u').replace(/aa/g, 'a').replace(/ee/g, 'e').replace(/ii/g, 'i');
-        }
-
-        function matchRo(typed, card) {
-            return similarity(normRo(typed), normRo(card.ro || kanaToRomaji(card.kana)));
-        }
-
         function escapeHtml(s) {
             return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
         }
 
-        function startTimer(sec) {
-            stopTimer();
-            const fill = document.getElementById('timer-fill');
-            if (!fill) return;
-            const start = Date.now();
-            spk.timer = setInterval(() => {
-                const left = 1 - (Date.now() - start) / (sec * 1000);
-                if (left <= 0) {
-                    stopTimer();
-                    if (spk.phase === 'prompt' && !spk.listening) speakReveal(null);
-                    return;
-                }
-                fill.style.width = (left * 100) + '%';
-            }, 50);
+        // ---------- Interface ----------
+        const DAYS_KEY = 'nihongoDays_v1';
+        const PLAN_KEY = 'nihongoPlan_v1';
+        const SESSION_SIZE = 10;
+        const READY_SCORE = 3;
+        const MIC_PATH = 'M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z';
+        const SPK_PATH = 'M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z';
+        const readCats = [
+            ['hiragana', 'Hiragana', 'あ'], ['katakana', 'Katakana', 'ア'], ['kanji', 'Kanji', '山'],
+            ['panneaux', 'Panneaux', '出口'], ['voyage', 'Voyage', 'たび'], ['minna', 'Minna', 'みな'],
+            ['minnaKanji', 'Kanji Minna', '日'], ['vocab', 'Vocab', 'すし'], ['all', 'Tout', '全']
+        ];
+
+        const st = { screen: 'home', kind: 'speak', sub: 'reflex', scene: 0, mode: 'quiz', cat: 'hiragana', deck: [], idx: 0, phase: 'prompt', results: [], hintOn: false, lastOk: false, heard: '', usedMic: false, micOff: false, recog: null, reflexDeck: null };
+        const prefs = { fr: true, ear: false };
+        try {
+            prefs.fr = localStorage.getItem('spkVoiceFr') !== '0';
+            prefs.ear = localStorage.getItem('spkHideJa') === '1';
+        } catch {}
+
+        const icon = (path, size) => '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="currentColor"><path d="' + path + '"/></svg>';
+        const cur = () => st.deck[st.idx];
+        const poolOf = cat => cat === 'all' ? getAllCards() : data[cat];
+
+        function updateSpeakState(card, grade) {
+            if (!card.srs) return;
+            const all = loadSRS();
+            const key = speakKey(card);
+            const c = all[key] || { score: 0, seen: 0, correct: 0 };
+            c.seen += 1;
+            if (grade === 'ok') { c.correct += 1; c.score = Math.min(5, c.score + 1); }
+            else if (grade === 'fail') { c.score = Math.max(0, c.score - 2); c.fails = (c.fails || 0) + 1; }
+            c.lastSeen = Date.now();
+            all[key] = c;
+            saveSRS(all);
         }
 
-        function stopTimer() {
-            if (spk.timer) { clearInterval(spk.timer); spk.timer = null; }
+        // Weighted draw without replacement: low SRS score = more likely
+        function sample(pool, n, key) {
+            const srs = loadSRS();
+            const rest = pool.map(c => ({ c, w: Math.max(1, 6 - ((srs[key(c)] || {}).score || 0)) }));
+            const out = [];
+            while (out.length < n && rest.length) {
+                let r = Math.random() * rest.reduce((a, x) => a + x.w, 0);
+                let i = 0;
+                for (; i < rest.length - 1; i++) { r -= rest[i].w; if (r <= 0) break; }
+                out.push(rest.splice(i, 1)[0].c);
+            }
+            return out;
+        }
+
+        // ---------- Jours et parcours ----------
+        function dayKey(d) {
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+
+        function loadDays() {
+            try { return JSON.parse(localStorage.getItem(DAYS_KEY)) || {}; }
+            catch { return {}; }
+        }
+
+        function markDay(what) {
+            const days = loadDays();
+            const k = dayKey(new Date());
+            days[k] = days[k] || {};
+            days[k][what] = 1;
+            try { localStorage.setItem(DAYS_KEY, JSON.stringify(days)); } catch {}
+        }
+
+        function streak(days) {
+            const d = new Date();
+            if (!days[dayKey(d)]) d.setDate(d.getDate() - 1);
+            let n = 0;
+            while (days[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+            return n;
+        }
+
+        // The weakest scene, fixed for the day so it does not change once played
+        function planScene() {
+            const today = dayKey(new Date());
+            try {
+                const p = JSON.parse(localStorage.getItem(PLAN_KEY));
+                if (p && p.day === today && speakDialogs[p.scene]) return p.scene;
+            } catch {}
+            const srs = loadSRS();
+            let best = 0, bestScore = Infinity;
+            speakDialogs.forEach((d, i) => {
+                const s = d.turns.reduce((a, t) => a + ((srs[speakKey(t.you)] || {}).score || 0), 0) / d.turns.length;
+                if (s < bestScore) { bestScore = s; best = i; }
+            });
+            try { localStorage.setItem(PLAN_KEY, JSON.stringify({ day: today, scene: best })); } catch {}
+            return best;
+        }
+
+        function sceneSub(d) {
+            const first = d.turns.find(t => t.p);
+            return d.turns.length + ' répliques' + (first ? ' · ' + first.p.who : '');
+        }
+
+        // ---------- Sessions Parler ----------
+        function buildReflex() {
+            return sample(speakBank.map(c => ({ ...c, srs: true })), SESSION_SIZE, speakKey);
+        }
+
+        function buildPatterns() {
+            const out = [];
+            let last = -1;
+            for (let i = 0; i < SESSION_SIZE; i++) {
+                let pi;
+                do { pi = Math.floor(Math.random() * speakPatterns.length); } while (pi === last);
+                last = pi;
+                const p = speakPatterns[pi];
+                const s = p.slots[Math.floor(Math.random() * p.slots.length)];
+                out.push({
+                    fr: p.fr.replace('{x}', s[0]), ja: p.ja.replace('{x}', s[1]), kana: (p.kana || p.ja).replace('{x}', s[2]),
+                    ro: p.ro.replace('{x}', s[3]), hint: p.name, srs: true
+                });
+            }
+            return out;
+        }
+
+        function weakCards() {
+            const srs = loadSRS();
+            const done = {};
+            const out = [];
+            const add = c => {
+                const k = speakKey(c);
+                const s = srs[k];
+                if (done[k] || !s) return;
+                done[k] = 1;
+                const fails = s.fails != null ? s.fails : s.seen - (s.correct || 0);
+                if (fails > 0 && (s.score || 0) < READY_SCORE) out.push({ card: { ...c, srs: true }, fails });
+            };
+            speakBank.forEach(add);
+            speakDialogs.forEach(d => d.turns.forEach(t => add(t.you)));
+            return out.sort((a, b) => b.fails - a.fails).slice(0, 3);
+        }
+
+        function startSpeak(sub, deck) {
+            st.kind = 'speak';
+            st.sub = sub;
+            st.deck = deck;
+            st.idx = 0;
+            st.results = [];
+            st.screen = 'session';
+            enterCard();
+        }
+
+        function startReflex() {
+            const deck = st.reflexDeck || buildReflex();
+            st.reflexDeck = null;
+            startSpeak('reflex', deck);
+        }
+
+        function startBuild() { startSpeak('build', buildPatterns()); }
+
+        function startNumbers() {
+            const deck = [];
+            for (let i = 0; i < SESSION_SIZE; i++) deck.push(genNumberCard());
+            startSpeak('numbers', deck);
+        }
+
+        function startScene(i) {
+            st.scene = i;
+            startSpeak('dialog', speakDialogs[i].turns.map(t => ({ ...t.you, partner: t.p, srs: true })));
+        }
+
+        function startWeak() {
+            const weak = weakCards();
+            if (weak.length) startSpeak('weak', weak.map(w => w.card));
+            else startReflex();
+        }
+
+        function startNext() {
+            const done = loadDays()[dayKey(new Date())] || {};
+            if (!done.reflex) startReflex();
+            else if (!done.dialog) startScene(planScene());
+            else if (!done.numbers) startNumbers();
+            else startReflex();
+        }
+
+        function sayFr(c) {
+            speak(c.fr.replace(/\(.*?\)/g, ''), { lang: 'fr-FR', rate: 1 });
+        }
+
+        function enterCard() {
+            st.phase = 'prompt';
+            st.hintOn = false;
+            st.heard = '';
+            st.usedMic = false;
+            render();
+            const c = cur();
+            if (st.kind === 'read') {
+                const input = document.getElementById('read-input');
+                if (input) input.focus();
+                return;
+            }
+            if (c.partner) speak(c.partner.ja);
+            else if (prefs.fr) sayFr(c);
         }
 
         function getRecog() {
-            if (spk.recog) return spk.recog;
+            if (st.micOff) return null;
+            if (st.recog) return st.recog;
             const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
             if (!SR) return null;
             const r = new SR();
@@ -2210,6 +1484,7 @@
             r.interimResults = true;
             r.maxAlternatives = 3;
             r.onresult = e => {
+                if (st.phase !== 'listening') return;
                 let interim = '';
                 const finals = [];
                 for (let i = e.resultIndex; i < e.results.length; i++) {
@@ -2217,242 +1492,396 @@
                     if (res.isFinal) { for (let j = 0; j < res.length; j++) finals.push(res[j].transcript); }
                     else interim += res[0].transcript;
                 }
-                const t = document.getElementById('speak-transcript');
-                if (t && interim) t.textContent = interim;
-                if (finals.length && spk.phase === 'prompt') {
-                    let best = 0, bestT = finals[0];
-                    finals.forEach(f => { const s = matchJa(f, spk.card); if (s > best) { best = s; bestT = f; } });
-                    speakReveal({ said: bestT, score: best });
+                if (interim) st.heard = interim;
+                if (finals.length) {
+                    let best = -1;
+                    finals.forEach(f => { const s = matchJa(f, cur()); if (s > best) { best = s; st.heard = f; } });
+                    reveal();
                 }
             };
+            r.onerror = e => {
+                if (e.error === 'not-allowed' || e.error === 'service-not-allowed' || e.error === 'audio-capture') st.micOff = true;
+            };
             r.onend = () => {
-                spk.listening = false;
-                const b = document.getElementById('mic-btn');
-                if (b) b.classList.remove('listening');
-                const t = document.getElementById('speak-transcript');
-                if (t && spk.phase === 'prompt' && t.textContent === 'Je t\'écoute...') t.textContent = 'Rien entendu. Réessaie ou tape ta réponse.';
+                if (st.screen !== 'session' || st.phase !== 'listening') return;
+                if (st.micOff) { st.phase = 'prompt'; st.usedMic = false; render(); }
+                else reveal();
             };
-            r.onerror = () => {
-                spk.listening = false;
-                const b = document.getElementById('mic-btn');
-                if (b) b.classList.remove('listening');
-                const t = document.getElementById('speak-transcript');
-                if (t) t.textContent = 'Micro indisponible, tape ta réponse.';
-            };
-            spk.recog = r;
+            st.recog = r;
             return r;
         }
 
-        function toggleMic() {
+        function micTap() {
             const r = getRecog();
-            if (!r) return;
-            if (spk.listening) { try { r.stop(); } catch {} return; }
-            stopTimer();
+            if (!r) { reveal(); return; }
+            if (st.phase === 'listening') { try { r.stop(); } catch {} return; }
             try { speechSynthesis.cancel(); } catch {}
             try {
                 r.start();
-                spk.listening = true;
-                document.getElementById('mic-btn').classList.add('listening');
-                document.getElementById('speak-transcript').textContent = 'Je t\'écoute...';
-            } catch {}
+                st.phase = 'listening';
+                st.usedMic = true;
+                st.heard = '';
+            } catch { st.micOff = true; }
+            render();
         }
 
-        function speakCheckTyped() {
-            if (spk.phase !== 'prompt') return;
-            const input = document.getElementById('speak-input');
-            const val = (input ? input.value : '').trim();
+        function reveal() {
+            if (st.phase === 'reveal') return;
+            const was = st.phase;
+            st.phase = 'reveal';
+            if (was === 'listening') { try { st.recog.stop(); } catch {} }
+            render();
+            speak(cur().ja);
+        }
+
+        function grade(g) {
+            if (st.phase !== 'reveal') return;
+            const c = cur();
+            updateSpeakState(c, g);
+            st.results[st.idx] = g;
+            if (g === 'fail' && st.sub !== 'dialog' && !c.again) st.deck.push({ ...c, again: true });
+            advance();
+        }
+
+        function advance() {
+            st.idx++;
+            if (st.idx < st.deck.length) { enterCard(); return; }
+            try { speechSynthesis.cancel(); } catch {}
+            markDay(st.kind === 'read' ? 'read' : st.sub);
+            st.screen = 'summary';
+            render();
+        }
+
+        function again() {
+            if (st.kind === 'read') startRead(st.cat);
+            else if (st.sub === 'dialog') startScene(st.scene);
+            else if (st.sub === 'build') startBuild();
+            else if (st.sub === 'numbers') startNumbers();
+            else if (st.sub === 'weak') startWeak();
+            else startReflex();
+        }
+
+        function go(screen) {
+            if (st.phase === 'listening') { st.phase = 'prompt'; try { st.recog.abort(); } catch {} }
+            try { speechSynthesis.cancel(); } catch {}
+            st.screen = screen;
+            render();
+        }
+
+        function showHint() { st.hintOn = true; render(); }
+
+        function toggleFr() {
+            prefs.fr = !prefs.fr;
+            try { localStorage.setItem('spkVoiceFr', prefs.fr ? '1' : '0'); } catch {}
+            render();
+            if (prefs.fr && st.phase === 'prompt') sayFr(cur());
+        }
+
+        function toggleEar() {
+            prefs.ear = !prefs.ear;
+            try { localStorage.setItem('spkHideJa', prefs.ear ? '1' : '0'); } catch {}
+            render();
+        }
+
+        // ---------- Sessions Lire ----------
+        function openRead(mode) {
+            st.mode = mode;
+            go('read');
+        }
+
+        function startRead(cat) {
+            st.kind = 'read';
+            st.cat = cat;
+            st.deck = sample(poolOf(cat), SESSION_SIZE, c => c.q);
+            st.idx = 0;
+            st.results = [];
+            st.screen = 'session';
+            enterCard();
+        }
+
+        function readCheck() {
+            if (st.phase !== 'prompt') return;
+            const input = document.getElementById('read-input');
+            const val = normalize(input ? input.value : '');
             if (!val) return;
-            const hasJa = /[぀-ヿ一-龯]/.test(val);
-            speakReveal({ said: val, score: hasJa ? matchJa(val, spk.card) : matchRo(val, spk.card) });
+            const c = cur();
+            st.lastOk = c.a.some(a => normalize(a) === val);
+            updateCardState(c.q, st.lastOk);
+            st.results[st.idx] = st.lastOk ? 'ok' : 'fail';
+            st.phase = 'reveal';
+            render();
+            speak(c.q);
         }
 
-        function speakReveal(result) {
-            if (spk.phase !== 'prompt') return;
-            stopTimer();
-            if (spk.listening) { try { spk.recog.stop(); } catch {} spk.listening = false; }
-            spk.phase = 'reveal';
-            spk.result = result || { timeout: true };
-            spk.autoOk = !!(result && result.score >= 0.8);
-            if (spk.autoOk) { updateSpeakState(spk.card, 'ok'); spk.results.push('ok'); }
-            renderSpeak();
-            speak(spk.card.ja);
+        function readReveal() {
+            st.phase = 'reveal';
+            render();
+            speak(cur().q);
         }
 
-        function speakGrade(g) {
-            if (spk.phase !== 'reveal' || spk.autoOk) return;
-            updateSpeakState(spk.card, g);
-            spk.results.push(g);
-            speakNext();
+        function readGrade(ok) {
+            updateCardState(cur().q, ok);
+            st.results[st.idx] = ok ? 'ok' : 'fail';
+            advance();
         }
 
-        function speakNext() {
-            spk.idx++;
-            if (spk.idx >= spk.session.length) { spk.phase = 'summary'; renderSpeak(); return; }
-            loadSpeakCard();
+        function resetProgress() {
+            if (!confirm('Effacer toute la progression ? Cette action est irréversible.')) return;
+            try {
+                localStorage.removeItem(SRS_KEY);
+                localStorage.removeItem(DAYS_KEY);
+                localStorage.removeItem(PLAN_KEY);
+            } catch {}
+            st.reflexDeck = null;
+            go('home');
         }
 
-        function loadSpeakCard() {
-            spk.card = spk.session[spk.idx];
-            spk.phase = 'prompt';
-            spk.result = null;
-            spk.autoOk = false;
-            const seq = ++spk.seq;
-            renderSpeak();
-            const sec = spk.card.srs ? Math.max(3, 8 - speakState(spk.card).score) : 6;
-            const go = () => { if (seq === spk.seq && spk.phase === 'prompt') startTimer(sec); };
-            if (spk.sub === 'dialog' && spk.card.partner) speak(spk.card.partner.ja, { onend: go });
-            else if (spk.voiceFr && spk.sub !== 'dialog') speak(spk.card.fr.replace(/\(.*?\)/g, ''), { lang: 'fr-FR', rate: 1, onend: go });
-            else go();
+        // ---------- Écrans ----------
+        function viewHome() {
+            const now = new Date();
+            const h = now.getHours();
+            const hello = h < 11 ? ['おはよう', 'ohayou'] : h < 18 ? ['こんにちは', 'konnichiwa'] : ['こんばんは', 'konbanwa'];
+            const days = loadDays();
+            const done = days[dayKey(now)] || {};
+            const n = streak(days);
+
+            const monday = new Date(now);
+            monday.setDate(now.getDate() - (now.getDay() + 6) % 7);
+            let week = '';
+            ['L', 'M', 'M', 'J', 'V', 'S', 'D'].forEach((l, i) => {
+                const d = new Date(monday);
+                d.setDate(monday.getDate() + i);
+                week += '<div class="day' + (days[dayKey(d)] ? ' on' : '') + '">' + l + '</div>';
+            });
+
+            if (!st.reflexDeck) st.reflexDeck = buildReflex();
+            const srs = loadSRS();
+            const old = st.reflexDeck.filter(c => ((srs[speakKey(c)] || {}).seen || 0) > 0).length;
+            const fresh = st.reflexDeck.length - old;
+            const mix = [];
+            if (old) mix.push(old + ' à revoir');
+            if (fresh) mix.push(fresh + (fresh > 1 ? ' nouvelles' : ' nouvelle'));
+            const si = planScene();
+            const steps = [
+                { id: 'reflex', title: 'Parler · Réflexe', sub: st.reflexDeck.length + ' phrases à voix haute — ' + mix.join(', ') + '. Environ 5 min.', go: 'startReflex()' },
+                { id: 'dialog', title: 'Dialogue · ' + speakDialogs[si].title, sub: sceneSub(speakDialogs[si]), go: 'startScene(' + si + ')' },
+                { id: 'numbers', title: 'Chiffres', sub: 'Prix, heures, quantités — ' + SESSION_SIZE + ' cartes', go: 'startNumbers()' }
+            ];
+            const next = steps.find(s => !done[s.id]);
+
+            let html = '<div class="row head"><div><div class="hello">' + hello[0] + '</div>'
+                + '<div class="sub13">' + hello[1] + ' · ' + now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) + '</div></div>'
+                + '<button class="pill solid" onclick="go(\'stats\')">Progression</button></div>';
+            html += '<div class="row streak"><div>' + (n ? n + (n > 1 ? ' jours de suite' : ' jour de suite') : 'Commence ta série aujourd\'hui') + '</div><div class="days">' + week + '</div></div>';
+            html += '<div class="scroll"><div class="over">' + (next ? 'Ton parcours du jour' : 'Parcours du jour terminé') + '</div>';
+            steps.forEach((s, i) => {
+                html += '<button class="step' + (s === next ? ' next' : '') + (done[s.id] ? ' done' : '') + '" onclick="' + s.go + '">'
+                    + '<span class="num">' + (done[s.id] ? '✓' : i + 1) + '</span>'
+                    + '<span><span class="step-t">' + escapeHtml(s.title) + '</span><span class="step-s">' + escapeHtml(s.sub) + '</span></span></button>';
+            });
+            html += '<div class="over" style="padding-top:10px">En plus</div><div class="pills">'
+                + '<button class="pill" onclick="startBuild()">Construction</button>'
+                + '<button class="pill" onclick="go(\'choose\')">Autres dialogues</button>'
+                + '<button class="pill" onclick="openRead(\'quiz\')">Quiz</button>'
+                + '<button class="pill" onclick="openRead(\'flash\')">Flashcards</button></div></div>';
+            html += '<button class="cta" onclick="startNext()">' + icon(MIC_PATH, 28) + 'Parler maintenant</button>';
+            return html;
         }
 
-        function shadow(n) {
-            if (n <= 0) return;
-            speak(spk.card.ja, { onend: () => setTimeout(() => shadow(n - 1), 1200) });
+        function topBar(bare) {
+            let marks = '';
+            st.deck.forEach((c, i) => {
+                const r = st.results[i];
+                const cls = i < st.idx && r ? ' s-' + r : i === st.idx ? ' s-cur' : '';
+                marks += '<div class="' + (bare ? 'seg' : 'dot') + cls + '"></div>';
+            });
+            return '<div class="bar"><button class="x' + (bare ? ' bare' : '') + '" onclick="go(\'home\')" aria-label="Quitter">×</button>'
+                + '<div class="' + (bare ? 'segs' : 'dots') + '">' + marks + '</div>'
+                + '<div class="count">' + (st.idx + 1) + '/' + st.deck.length + '</div></div>';
         }
 
-        function showSpeakHint(btn) {
-            btn.outerHTML = '<div class="answer-sub">' + escapeHtml(spk.card.hint) + '</div>';
-        }
+        function viewSpeak() {
+            const c = cur();
+            const shown = st.phase === 'reveal';
+            const listening = st.phase === 'listening';
+            const label = st.sub === 'dialog' ? speakDialogs[st.scene].title
+                : st.sub === 'build' ? 'Construction'
+                : st.sub === 'numbers' ? 'Chiffres · ' + c.label
+                : (st.sub === 'weak' ? 'À retravailler' : 'Réflexe') + (c.tag ? ' · ' + speakTags[c.tag] : '');
 
-        function startSpeak() {
-            stopTimer();
-            spk.results = [];
-            spk.idx = 0;
-            if (spk.sub === 'dialog') { spk.phase = 'choose'; spk.dialog = null; renderSpeak(); return; }
-            spk.session = buildSpeakSession();
-            loadSpeakCard();
-        }
-
-        function startDialog(i) {
-            const d = speakDialogs[i];
-            spk.dialog = d;
-            spk.results = [];
-            spk.idx = 0;
-            spk.session = d.turns.map(t => ({ ...t.you, partner: t.p, srs: true }));
-            loadSpeakCard();
-        }
-
-        function setSpeakSub(sub) {
-            spk.sub = sub;
-            document.querySelectorAll('#speak-submodes .chip').forEach(c => c.classList.toggle('active', c.dataset.sub === sub));
-            renderSpeakFilters();
-            startSpeak();
-        }
-
-        function setSpeakTag(tag) {
-            spk.tag = tag;
-            renderSpeakFilters();
-            startSpeak();
-        }
-
-        function toggleVoiceFr() {
-            spk.voiceFr = !spk.voiceFr;
-            try { localStorage.setItem('spkVoiceFr', spk.voiceFr ? '1' : '0'); } catch {}
-            renderSpeakFilters();
-        }
-
-        function toggleHideJa() {
-            spk.hideJa = !spk.hideJa;
-            try { localStorage.setItem('spkHideJa', spk.hideJa ? '1' : '0'); } catch {}
-            renderSpeakFilters();
-            if (spk.phase === 'prompt' || spk.phase === 'reveal') renderSpeak();
-        }
-
-        function renderSpeakFilters() {
-            let html = '';
-            if (spk.sub === 'reflex') {
-                Object.entries(speakTags).forEach(([k, v]) => {
-                    html += '<button class="chip' + (spk.tag === k ? ' active' : '') + '" onclick="setSpeakTag(\'' + k + '\')">' + v + '</button>';
-                });
-            }
-            if (spk.sub === 'dialog') html += '<button class="chip' + (spk.hideJa ? ' active' : '') + '" onclick="toggleHideJa()">Oreille seule</button>';
-            else html += '<button class="chip' + (spk.voiceFr ? ' active' : '') + '" onclick="toggleVoiceFr()">Voix FR</button>';
-            document.getElementById('speak-filters').innerHTML = html;
-        }
-
-        function renderSpeak() {
-            const stage = document.getElementById('speak-stage');
-            if (spk.phase === 'choose') {
-                stage.innerHTML = '<div class="speak-label">Choisis une scène. Le partenaire parle, tu réponds à voix haute.</div>'
-                    + speakDialogs.map((d, i) => '<button class="btn btn-reveal" onclick="startDialog(' + i + ')">' + escapeHtml(d.title) + '</button>').join('');
-                return;
-            }
-            if (spk.phase === 'summary') {
-                const ok = spk.results.filter(r => r === 'ok').length;
-                const meh = spk.results.filter(r => r === 'meh').length;
-                const fail = spk.results.filter(r => r === 'fail').length;
-                let html = '<div class="session-summary"><div class="speak-label">Session terminée</div><div class="big">' + ok + '/' + spk.session.length + '</div>'
-                    + '<div class="answer-sub">' + meh + ' avec hésitation · ' + fail + ' raté(s)</div></div>';
-                if (spk.sub === 'dialog') {
-                    html += '<button class="btn btn-check" onclick="startDialog(' + speakDialogs.indexOf(spk.dialog) + ')">Rejouer la scène</button>'
-                        + '<button class="btn btn-reveal" onclick="startSpeak()">Autre scène</button>';
-                } else {
-                    html += '<button class="btn btn-check" onclick="startSpeak()">Encore 10</button>';
-                }
-                stage.innerHTML = html;
-                return;
-            }
-
-            const c = spk.card;
-            const hasMic = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
-            let html = '';
+            let html = topBar(false) + '<div class="stage">';
             if (c.partner) {
-                html += '<div class="partner-line' + (spk.hideJa ? ' hidden-ja' : '') + '" onclick="this.classList.toggle(\'hidden-ja\')">'
-                    + '<div class="who">' + escapeHtml(c.partner.who) + '</div><div class="ja">' + escapeHtml(c.partner.kana || c.partner.ja) + '</div>'
-                    + '<div class="fr">' + escapeHtml(c.partner.fr) + (c.partner.kana ? ' · ' + escapeHtml(c.partner.ja) : '') + '</div></div>';
+                const blur = prefs.ear && !shown ? ' blur' : '';
+                html += '<button class="bubble" onclick="speak(cur().partner.ja)"><span class="who">' + escapeHtml(c.partner.who) + ' · toucher pour réécouter</span>'
+                    + '<span class="pk' + blur + '">' + escapeHtml(c.partner.kana || c.partner.ja) + '</span>'
+                    + '<span class="pf' + blur + '">' + escapeHtml(c.partner.fr) + '</span></button>';
             }
-            const label = c.label || (spk.sub === 'dialog' ? spk.dialog.title : spk.sub === 'build' ? 'Construis la phrase' : speakTags[c.tag] || '');
-            html += '<div class="speak-label">' + escapeHtml(label) + ' · ' + (spk.idx + 1) + '/' + spk.session.length + '</div>';
-            html += '<div class="speak-prompt">' + escapeHtml(c.fr) + '</div>';
-
-            if (spk.phase === 'prompt') {
-                html += '<div class="speak-label">Dis-le en japonais, à voix haute</div>';
-                html += '<div class="timer"><div class="timer-fill" id="timer-fill"></div></div>';
-                if (hasMic) {
-                    html += '<div class="mic-row"><button class="mic-btn" id="mic-btn" onclick="toggleMic()" aria-label="Parler">'
-                        + '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></button></div>';
+            html += '<div class="row"><div class="label">' + escapeHtml(label) + '</div>'
+                + '<button class="frbtn' + (prefs.fr ? ' on' : '') + '" onclick="toggleFr()" aria-label="Lire la phrase en français">' + icon(SPK_PATH, 16) + 'FR</button></div>';
+            html += '<div class="fr">' + escapeHtml(c.fr) + '</div>';
+            if (c.hint && !shown) {
+                html += st.hintOn ? '<div class="hint">Structure : <span class="jp">' + escapeHtml(c.hint) + '</span></div>'
+                    : '<button class="pill" style="align-self:flex-start" onclick="showHint()">Indice</button>';
+            }
+            if (shown) {
+                html += '<div class="answer"><div class="kana">' + escapeHtml(c.kana) + '</div><div class="small">'
+                    + (c.ja !== c.kana ? '<span class="jp">' + escapeHtml(c.ja) + '</span>' : '') + '<span>' + escapeHtml(c.ro) + '</span></div>';
+                if (c.hint) html += '<div class="hint" style="font-size:14px">Structure : <span class="jp">' + escapeHtml(c.hint) + '</span></div>';
+                html += '<div class="audio"><button class="abtn" onclick="speak(cur().ja)">' + icon(SPK_PATH, 18) + 'Écouter</button>'
+                    + '<button class="abtn" onclick="speak(cur().ja,{rate:0.6})">Lent</button></div>';
+                if (st.heard) {
+                    const good = matchJa(st.heard, c) >= 0.8;
+                    html += '<div class="heard' + (good ? ' good' : '') + '">Entendu : <span class="jp">' + escapeHtml(st.heard) + '</span>' + (good ? ' — c\'est ça.' : '') + '</div>';
+                } else if (st.usedMic) {
+                    html += '<div class="heard">Rien entendu.</div>';
                 }
-                html += '<div class="transcript" id="speak-transcript"></div>';
-                html += '<div class="input-group"><input type="text" id="speak-input" placeholder="' + (hasMic ? 'ou tape en romaji / kana' : 'Tape en romaji / kana') + '" autocomplete="off" oninput="stopTimer()" onkeydown="if(event.key===\'Enter\')speakCheckTyped()"></div>';
-                html += '<button class="btn btn-check" onclick="speakCheckTyped()">Vérifier</button>';
-                if (c.hint) html += '<button class="btn btn-reveal" onclick="showSpeakHint(this)">Indice</button>';
-                html += '<button class="btn btn-reveal" onclick="speakReveal(null)">Je ne sais pas</button>';
+                html += '</div>';
+            }
+            html += '</div><div class="stack">';
+            if (shown) {
+                if (c.again) html += '<div class="note">Deuxième essai — tu la tenais cette fois ?</div>';
+                html += '<div class="ask">Tu l\'aurais sorti devant quelqu\'un ?</div>'
+                    + '<button class="g no" onclick="grade(\'fail\')">Non</button>'
+                    + '<button class="g meh" onclick="grade(\'meh\')">Avec hésitation</button>'
+                    + '<button class="g yes" onclick="grade(\'ok\')">Oui</button>';
             } else {
-                const r = spk.result || {};
-                let fb;
-                if (spk.autoOk) fb = '<span class="correct">Bien dit !</span>';
-                else if (r.timeout || !r.said) fb = '<span class="wrong">Trop lent ou pas de réponse.</span><br><small>Écoute, puis répète trois fois à voix haute.</small>';
-                else fb = '<span class="wrong">Pas tout à fait.</span><br><small>Entendu : ' + escapeHtml(r.said) + '</small>';
-                html += '<div class="answer-ja">' + escapeHtml(c.kana) + '</div>';
-                html += '<div class="answer-sub">' + (c.ja !== c.kana ? escapeHtml(c.ja) + ' · ' : '') + escapeHtml(c.ro) + '</div>';
-                if (c.hint) html += '<div class="answer-sub">' + escapeHtml(c.hint) + '</div>';
-                html += '<div class="audio-row"><button class="btn" onclick="speak(spk.card.ja)">Écouter</button>'
-                    + '<button class="btn" onclick="speak(spk.card.ja,{rate:0.6})">Lent</button>'
-                    + '<button class="btn" onclick="shadow(3)">Répéter x3</button></div>';
-                html += '<div class="feedback-line">' + fb + '</div>';
-                if (spk.autoOk) {
-                    html += '<button class="btn btn-next" style="display:block" onclick="speakNext()">Suivant</button>';
-                } else {
-                    html += '<div class="speak-label">Honnêtement, tu l\'aurais sorti devant quelqu\'un ?</div>'
-                        + '<div class="grade-row"><button class="btn btn-fail" onclick="speakGrade(\'fail\')">Non</button>'
-                        + '<button class="btn btn-meh" onclick="speakGrade(\'meh\')">Avec hésitation</button>'
-                        + '<button class="btn btn-ok" onclick="speakGrade(\'ok\')">Oui</button></div>';
-                }
+                const mic = !!getRecog();
+                const text = listening ? 'Je t\'écoute… touche pour finir' : mic ? 'Touche et dis-le en japonais' : 'Dis-le à voix haute, puis touche pour voir la réponse';
+                html += '<button class="mic" onclick="micTap()" aria-label="Parler"><span class="mic-ic">' + (listening ? '<span class="ring"></span>' : '')
+                    + icon(mic ? MIC_PATH : SPK_PATH, 64) + '</span><span>' + text + '</span></button>'
+                    + '<button class="btn-card" onclick="reveal()">Je ne sais pas</button>';
             }
-            stage.innerHTML = html;
-            if (spk.phase === 'prompt' && !hasMic) {
-                const i = document.getElementById('speak-input');
-                if (i) i.focus();
+            return html + '</div>';
+        }
+
+        function viewRead() {
+            const c = cur();
+            const shown = st.phase === 'reveal';
+            const quiz = st.mode === 'quiz';
+            const len = [...c.q].length;
+            const size = len <= 1 ? 132 : len <= 3 ? 84 : len <= 5 ? 56 : 38;
+            const cat = readCats.find(x => x[0] === st.cat);
+
+            let html = topBar(true) + '<div class="center">'
+                + '<div class="label">' + (quiz ? 'Quiz' : 'Flashcards') + ' · ' + cat[1] + '</div>'
+                + '<div class="q" style="font-size:' + size + 'px">' + escapeHtml(c.q) + '</div>'
+                + '<button class="round" onclick="speak(cur().q)" aria-label="Écouter">' + icon(SPK_PATH, 22) + '</button>';
+            if (c.h && !shown) {
+                html += st.hintOn ? '<div class="hint">' + escapeHtml(c.h) + '</div>'
+                    : '<button class="pill" onclick="showHint()">Indice</button>';
             }
+            if (shown) {
+                html += '<div class="ans-box">';
+                if (quiz) html += '<div class="fb ' + (st.lastOk ? 'ok' : 'ko') + '">' + (st.lastOk ? 'Correct' : 'Pas tout à fait') + '</div>';
+                html += '<div class="ans">' + escapeHtml(c.a.slice(0, 3).join(' · ')) + '</div>'
+                    + (c.h ? '<div class="hint">' + escapeHtml(c.h) + '</div>' : '') + '</div>';
+            }
+            html += '</div>';
+            if (quiz && !shown) {
+                html += '<div class="stack"><input class="field" id="read-input" placeholder="Ta réponse, en romaji ou en français" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">'
+                    + '<button class="act" onclick="readCheck()">Vérifier</button></div>';
+            } else if (quiz) {
+                html += '<button class="act" onclick="advance()">Suivant</button>';
+            } else if (!shown) {
+                html += '<button class="act tall" onclick="readReveal()">Révéler</button>';
+            } else {
+                html += '<div class="two"><button class="ko" onclick="readGrade(false)">À revoir</button>'
+                    + '<button class="ok" onclick="readGrade(true)">Je savais</button></div>';
+            }
+            return html;
+        }
+
+        function viewSummary() {
+            const read = st.kind === 'read';
+            const firsts = st.results.filter((r, i) => !st.deck[i].again);
+            const count = g => firsts.filter(r => r === g).length;
+            const sub = read ? count('fail') + ' à revoir' : count('meh') + ' avec hésitation · ' + count('fail') + ' à retravailler';
+            const label = read ? 'Recommencer' : st.sub === 'dialog' ? 'Rejouer la scène' : st.sub === 'weak' ? 'Continuer' : 'Encore ' + SESSION_SIZE;
+            return '<div class="sum"><div class="otsu">おつかれさま</div><div class="sub13" style="font-size:14px">otsukaresama · bien travaillé</div>'
+                + '<div class="big">' + count('ok') + '<span>/' + firsts.length + '</span></div>'
+                + '<div style="font-size:18px">' + (read ? 'bonnes réponses' : 'phrases dites sans hésiter') + '</div>'
+                + '<div class="muted" style="font-size:15px">' + sub + '</div></div>'
+                + '<button class="btn-card" onclick="go(\'home\')">Retour à l\'accueil</button>'
+                + '<button class="cta" onclick="again()">' + label + '</button>';
+        }
+
+        function viewChoose() {
+            let html = '<div class="bar"><button class="x bare" onclick="go(\'home\')" aria-label="Retour">×</button></div>'
+                + '<div class="title">Dialogue</div><div class="help">Choisis une scène. Le partenaire parle, tu réponds à voix haute.</div>'
+                + '<button class="toggle' + (prefs.ear ? ' on' : '') + '" onclick="toggleEar()">Oreille seule : ' + (prefs.ear ? 'activé' : 'désactivé') + '</button>'
+                + '<div class="bottom">';
+            speakDialogs.forEach((d, i) => {
+                html += '<button class="line" onclick="startScene(' + i + ')"><span><span class="line-t">' + escapeHtml(d.title) + '</span>'
+                    + '<span class="line-s">' + escapeHtml(sceneSub(d)) + '</span></span><span class="chev">›</span></button>';
+            });
+            return html + '</div>';
+        }
+
+        function viewPick() {
+            const quiz = st.mode === 'quiz';
+            const srs = loadSRS();
+            let html = '<div class="bar"><button class="x bare" onclick="go(\'home\')" aria-label="Retour">×</button></div>'
+                + '<div class="title">Lire et écrire</div>'
+                + '<div class="seg2"><button class="' + (quiz ? 'on' : '') + '" onclick="openRead(\'quiz\')">Quiz</button>'
+                + '<button class="' + (quiz ? '' : 'on') + '" onclick="openRead(\'flash\')">Flashcards</button></div>'
+                + '<div class="sub13" style="font-size:14px">' + (quiz ? 'Tu tapes la lecture ou le sens.' : 'Tu révèles la réponse et tu te notes.') + '</div>'
+                + '<div class="scroll" style="gap:0">';
+            readCats.forEach(([id, name, glyph]) => {
+                const seen = poolOf(id).filter(c => srs[c.q] && srs[c.q].seen > 0);
+                const due = seen.filter(c => (srs[c.q].score || 0) < READY_SCORE).length;
+                const info = due ? due + ' à revoir' : seen.length ? 'À jour' : 'Nouveau';
+                html += '<button class="line cat" onclick="startRead(\'' + id + '\')"><span class="lead"><span class="glyph">' + glyph + '</span>'
+                    + '<span class="line-t">' + name + '</span></span><span class="line-s">' + info + ' ›</span></button>';
+            });
+            return html + '</div>';
+        }
+
+        function viewStats() {
+            const srs = loadSRS();
+            const ready = c => ((srs[speakKey(c)] || {}).score || 0) >= READY_SCORE;
+            const weak = weakCards();
+
+            let html = '<div class="scroll" style="gap:12px"><div class="h1">Progression</div>'
+                + '<div class="card ready"><b>' + speakBank.filter(ready).length + '</b><div>phrases prêtes à dire<br><span class="muted">sur ' + speakBank.length + ' dans ta banque</span></div></div>'
+                + '<div class="grid2">';
+            Object.keys(speakTags).filter(t => t !== 'all').forEach(t => {
+                const cards = speakBank.filter(c => c.tag === t);
+                const n = cards.filter(ready).length;
+                html += '<div class="tile"><div class="tile-r"><b>' + speakTags[t] + '</b><span>' + n + '/' + cards.length + '</span></div>'
+                    + '<div class="track"><i style="width:' + Math.round(n / cards.length * 100) + '%"></i></div></div>';
+            });
+            html += '</div><div class="card weak"><div class="over">À retravailler</div>';
+            if (!weak.length) html += '<div class="muted" style="font-size:14px">Rien à retravailler pour l\'instant.</div>';
+            weak.forEach(w => {
+                html += '<div class="row"><div style="min-width:0"><span class="wk">' + escapeHtml(w.card.kana) + '</span>'
+                    + '<span class="sub13">' + escapeHtml(w.card.fr) + '</span></div>'
+                    + '<span class="fails">' + w.fails + (w.fails > 1 ? ' ratés' : ' raté') + '</span></div>';
+            });
+            if (weak.length) html += '<button class="go" onclick="startWeak()">Retravailler ' + (weak.length > 1 ? 'ces ' + weak.length + ' phrases' : 'cette phrase') + '</button>';
+            html += '</div><div class="grid3">';
+            readCats.slice(0, 3).forEach(([id, name]) => {
+                const n = data[id].filter(c => ((srs[c.q] || {}).score || 0) >= READY_SCORE).length;
+                html += '<div class="rt"><b>' + n + '/' + data[id].length + '</b><span>' + name + '</span></div>';
+            });
+            html += '</div><button class="reset" onclick="resetProgress()">Effacer la progression</button></div>'
+                + '<button class="btn-card" onclick="go(\'home\')">Retour à l\'accueil</button>';
+            return html;
+        }
+
+        function render() {
+            const views = { home: viewHome, summary: viewSummary, choose: viewChoose, read: viewPick, stats: viewStats };
+            const view = st.screen === 'session' ? (st.kind === 'read' ? viewRead : viewSpeak) : views[st.screen];
+            document.getElementById('app').innerHTML = view();
         }
 
         document.addEventListener('keydown', e => {
-            if (currentMode !== 'speak' || e.key !== 'Enter' || e.target.tagName === 'INPUT') return;
-            if (spk.phase === 'reveal' && spk.autoOk) speakNext();
+            if (e.key !== 'Enter' || st.screen !== 'session' || st.kind !== 'read' || st.mode !== 'quiz') return;
+            if (st.phase === 'prompt') readCheck();
+            else advance();
         });
 
         initTTS();
-        resetQuiz();
+        render();
     </script>
 </body>
 </html>
