@@ -977,7 +977,7 @@
 
         // ---------- Mode Parler ----------
         const SPEAK_PREFIX = 'spk:';
-        const speakTags = { all: 'Tout', rencontre: 'Rencontre', restaurant: 'Restaurant', magasin: 'Magasin', transport: 'Transport', hotel: 'Hôtel', reactions: 'Réactions' };
+        const speakTags = { all: 'Tout', rencontre: 'Rencontre', restaurant: 'Restaurant', magasin: 'Magasin', transport: 'Transport', hotel: 'Hôtel', reactions: 'Réactions', naturel: 'Au naturel', amis: 'Entre amis' };
 
         const speakBank = [
             { tag: 'rencontre', fr: 'Bonjour.', ja: 'こんにちは', kana: 'こんにちは', ro: 'konnichiwa' },
@@ -1069,7 +1069,53 @@
             { tag: 'reactions', fr: 'Pas de problème.', ja: '大丈夫です', kana: 'だいじょうぶです', ro: 'daijoubu desu' },
             { tag: 'reactions', fr: 'Je suis un peu fatigué.', ja: 'ちょっと疲れました', kana: 'ちょっとつかれました', ro: 'chotto tsukaremashita' },
             { tag: 'reactions', fr: 'Ça fait longtemps !', ja: 'お久しぶりです', kana: 'おひさしぶりです', ro: 'ohisashiburi desu' },
-            { tag: 'reactions', fr: 'Bon courage !', ja: '頑張ってください', kana: 'がんばってください', ro: 'ganbatte kudasai' }
+            { tag: 'reactions', fr: 'Bon courage !', ja: '頑張ってください', kana: 'がんばってください', ro: 'ganbatte kudasai' },
+            { tag: 'naturel', fr: 'Oui, c\'est vrai. (acquiescer pendant que l\'autre parle)', ja: 'そうですね', kana: 'そうですね', ro: 'sou desu ne' },
+            { tag: 'naturel', fr: 'Ah bon ? (on vient de vous apprendre quelque chose)', ja: 'そうなんですか', kana: 'そうなんですか', ro: 'sou nan desu ka' },
+            { tag: 'naturel', fr: 'Je vois, ça se tient.', ja: 'なるほど', kana: 'なるほど', ro: 'naruhodo' },
+            { tag: 'naturel', fr: 'C\'est vrai, vous avez raison.', ja: '確かに', kana: 'たしかに', ro: 'tashika ni' },
+            { tag: 'naturel', fr: 'Euh… (chercher ses mots)', ja: 'えーと', kana: 'えーと', ro: 'eeto' },
+            { tag: 'naturel', fr: 'Oh, merci, c\'est gentil. (on vous rend un service)', ja: 'すみません、ありがとうございます', kana: 'すみません、ありがとうございます', ro: 'sumimasen, arigatou gozaimasu' },
+            { tag: 'naturel', fr: 'Merci. (rapide, léger)', ja: 'どうも', kana: 'どうも', ro: 'doumo' },
+            { tag: 'naturel', fr: 'De rien. (réponse courante à un merci)', ja: 'いえいえ', kana: 'いえいえ', ro: 'ie ie' },
+            { tag: 'naturel', fr: 'Non merci, ça ira. (refuser poliment)', ja: 'いえ、大丈夫です', kana: 'いえ、だいじょうぶです', ro: 'ie, daijoubu desu' },
+            { tag: 'naturel', fr: 'Oui, je veux bien. (accepter une offre)', ja: 'はい、お願いします', kana: 'はい、おねがいします', ro: 'hai, onegaishimasu' },
+            { tag: 'naturel', fr: 'Hmm, ça va être compliqué… (refuser sans dire non)', ja: 'それはちょっと', kana: 'それはちょっと', ro: 'sore wa chotto' },
+            { tag: 'naturel', fr: 'Je vous en prie, allez-y.', ja: 'どうぞ', kana: 'どうぞ', ro: 'douzo' },
+            { tag: 'naturel', fr: 'Enchanté, je compte sur vous. (après s\'être présenté, ou avant une demande)', ja: 'よろしくお願いします', kana: 'よろしくおねがいします', ro: 'yoroshiku onegaishimasu' },
+            { tag: 'naturel', fr: 'Bon travail. (saluer quelqu\'un après l\'effort)', ja: 'お疲れ様です', kana: 'おつかれさまです', ro: 'otsukaresama desu' },
+            { tag: 'naturel', fr: 'Bon appétit. (juste avant de manger)', ja: 'いただきます', kana: 'いただきます', ro: 'itadakimasu' },
+            { tag: 'naturel', fr: 'Excusez-moi. (en entrant ou en prenant congé)', ja: '失礼します', kana: 'しつれいします', ro: 'shitsurei shimasu' },
+            { tag: 'naturel', fr: 'Pardon de vous déranger. (en entrant chez quelqu\'un)', ja: 'お邪魔します', kana: 'おじゃまします', ro: 'ojama shimasu' },
+            { tag: 'naturel', fr: 'Merci pour tout. (en quittant un hôte ou un hôtel)', ja: 'お世話になりました', kana: 'おせわになりました', ro: 'osewa ni narimashita' },
+            { tag: 'naturel', fr: 'Désolé de vous avoir fait attendre.', ja: 'お待たせしました', kana: 'おまたせしました', ro: 'omatase shimashita' },
+            { tag: 'naturel', fr: 'Ça a l\'air bien ! Bonne idée.', ja: 'いいですね', kana: 'いいですね', ro: 'ii desu ne' },
+            { tag: 'naturel', fr: 'Tant mieux.', ja: 'よかったです', kana: 'よかったです', ro: 'yokatta desu' },
+            { tag: 'naturel', fr: 'J\'ai hâte.', ja: '楽しみです', kana: 'たのしみです', ro: 'tanoshimi desu' },
+            { tag: 'naturel', fr: 'C\'est dommage.', ja: '残念ですね', kana: 'ざんねんですね', ro: 'zannen desu ne' },
+            { tag: 'naturel', fr: 'On n\'y peut rien.', ja: 'しょうがないですね', kana: 'しょうがないですね', ro: 'shou ga nai desu ne' },
+            { tag: 'naturel', fr: 'Je ne savais pas.', ja: '知りませんでした', kana: 'しりませんでした', ro: 'shirimasen deshita' },
+            { tag: 'naturel', fr: 'Faites attention à vous. (quand quelqu\'un s\'en va)', ja: '気をつけて', kana: 'きをつけて', ro: 'ki o tsukete' },
+            { tag: 'amis', fr: 'Salut ! (le matin, entre amis)', ja: 'おはよう', kana: 'おはよう', ro: 'ohayou' },
+            { tag: 'amis', fr: 'Merci. (entre amis)', ja: 'ありがとう', kana: 'ありがとう', ro: 'arigatou' },
+            { tag: 'amis', fr: 'Désolé. (entre amis)', ja: 'ごめんね', kana: 'ごめんね', ro: 'gomen ne' },
+            { tag: 'amis', fr: 'Ça fait un bail ! (entre amis)', ja: '久しぶり', kana: 'ひさしぶり', ro: 'hisashiburi' },
+            { tag: 'amis', fr: 'Ça va ? (entre amis)', ja: '元気？', kana: 'げんき？', ro: 'genki?' },
+            { tag: 'amis', fr: 'Sérieux ?', ja: 'マジで', kana: 'まじで', ro: 'maji de' },
+            { tag: 'amis', fr: 'C\'est dingue ! (en bien comme en mal)', ja: 'やばい', kana: 'やばい', ro: 'yabai' },
+            { tag: 'amis', fr: 'C\'est trop bon !', ja: 'めっちゃおいしい', kana: 'めっちゃおいしい', ro: 'meccha oishii' },
+            { tag: 'amis', fr: 'Ouais, c\'est vrai. (entre amis)', ja: 'そうだね', kana: 'そうだね', ro: 'sou da ne' },
+            { tag: 'amis', fr: 'Sympa ! (entre amis)', ja: 'いいね', kana: 'いいね', ro: 'ii ne' },
+            { tag: 'amis', fr: 'OK, compris. (entre amis)', ja: 'わかった', kana: 'わかった', ro: 'wakatta' },
+            { tag: 'amis', fr: 'Tout va bien ? (entre amis)', ja: '大丈夫？', kana: 'だいじょうぶ？', ro: 'daijoubu?' },
+            { tag: 'amis', fr: 'Attends une seconde. (entre amis)', ja: 'ちょっと待って', kana: 'ちょっとまって', ro: 'chotto matte' },
+            { tag: 'amis', fr: 'On y va ! (entre amis)', ja: '行こう', kana: 'いこう', ro: 'ikou' },
+            { tag: 'amis', fr: 'J\'ai faim. (entre amis)', ja: 'お腹すいた', kana: 'おなかすいた', ro: 'onaka suita' },
+            { tag: 'amis', fr: 'Je suis crevé.', ja: '疲れた', kana: 'つかれた', ro: 'tsukareta' },
+            { tag: 'amis', fr: 'Tu fais quoi ?', ja: '何してるの？', kana: 'なにしてるの？', ro: 'nani shiteru no?' },
+            { tag: 'amis', fr: 'Tu viens avec moi ?', ja: '一緒に行かない？', kana: 'いっしょにいかない？', ro: 'issho ni ikanai?' },
+            { tag: 'amis', fr: 'Santé !', ja: '乾杯', kana: 'かんぱい', ro: 'kanpai' },
+            { tag: 'amis', fr: 'À plus !', ja: 'じゃあね', kana: 'じゃあね', ro: 'jaa ne' }
         ];
 
         // slots: [fr, ja, kana, romaji]
